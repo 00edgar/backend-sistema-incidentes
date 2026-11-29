@@ -18,6 +18,7 @@
     "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
     "infraestructura:prepararBaseDatos": "bash scripts/infraestructuraLocal/prepararBaseDatos.sh",
     "infraestructura:iniciar": "bash scripts/infraestructuraLocal/iniciarServiciosLocales.sh",
+    "infraestructura:importarCredenciales": "bash scripts/infraestructuraLocal/importarCredencialesN8n.sh",
     "infraestructura:importarFlujos": "bash scripts/infraestructuraLocal/importarFlujosN8n.sh",
     "infraestructura:detener": "bash scripts/infraestructuraLocal/detenerServiciosLocales.sh",
     "proveedorIaLocal:iniciar": "node scripts/proveedorIaLocal/servidorEmbeddingsLocal.js",

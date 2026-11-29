@@ -3,6 +3,8 @@ set -euo pipefail
 
 . "$(dirname "${BASH_SOURCE[0]}")/cargarEntornoN8n.sh"
 
+bash "$CARPETA_SCRIPTS/importarCredencialesN8n.sh"
+
 cantidad_de_nodos() {
   node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).nodes.length" "$1"
 }
