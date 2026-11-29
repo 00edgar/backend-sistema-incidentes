@@ -11,16 +11,24 @@ Coleccion `QDRANT_COLECCION` (por defecto `articulosConocimiento`), distancia `C
 ```
 
 ## Flujo 1 - Indexacion (Dev1, RF03)
-`POST N8N_URL_WEBHOOK_INDEXACION`
+`POST N8N_URL_WEBHOOK_INDEXACION` (`/webhook/indexacion-articulos`). El backend lo llama desde `POST /api/articulos/indexacion`.
 ```json
-{ "modo": "indexarTodos | indexarSeleccionados | eliminarDelIndice", "idsArticulos": [1, 2] }
+{ "modo": "indexarTodos | indexarSeleccionados | eliminarDelIndice", "idsArticulos": [1, 2], "coleccion": "articulosConocimiento" }
 ```
-Respuesta:
+`idsArticulos` es obligatorio en `indexarSeleccionados` y `eliminarDelIndice` (enteros positivos, hasta 500) y se ignora en `indexarTodos`. `coleccion` es opcional (por defecto `QDRANT_COLECCION`); el backend no la envia, existe para pruebas con colecciones aparte.
+
+Respuesta `200`:
 ```json
 { "indexados": 0, "actualizados": 0, "eliminados": 0 }
 ```
-- n8n consulta los articulos en PostgreSQL (solo activos y verificados), genera embeddings y hace upsert en Qdrant con id determinista (sin duplicados).
-- Los articulos desactivados se eliminan del indice.
+- `indexados`: articulos elegibles que no estaban en el indice. `actualizados`: elegibles que ya estaban y se reescribieron. `eliminados`: puntos que existian en el indice y se retiraron.
+- n8n consulta `ArticuloConocimiento` en PostgreSQL. Solo los articulos con estado `Activo` y `verificado = true` se vectorizan; el punto usa el id del articulo como id (sin duplicados).
+- Los articulos desactivados o no verificados se eliminan del indice. En `indexarSeleccionados` tambien se eliminan los ids que ya no existen en la base.
+- Si la coleccion no existe se crea con distancia `Cosine` y la dimension del modelo de embeddings.
+
+Errores: `400` (modo, ids o coleccion no validos), `401` (token), `502` con `{ "estado": "Error", "mensaje": "..." }` si falla PostgreSQL, el servicio de embeddings o Qdrant.
+
+Respuesta del backend: `200` con los mismos conteos, `400` con detalles de validacion o `502` (`SERVICIO_EXTERNO`) si n8n no responde, tarda mas de `N8N_TIMEOUT_MILISEGUNDOS` o devuelve algo distinto al contrato.
 
 ## Flujo de busqueda semantica (Dev1, RF04)
 `POST N8N_URL_WEBHOOK_BUSQUEDA_SEMANTICA` (`/webhook/busqueda-semantica`). Embebe la descripcion y busca los articulos mas parecidos en Qdrant. Lo usa el Flujo 2 como primer paso.

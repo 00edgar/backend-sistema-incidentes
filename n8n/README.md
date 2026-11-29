@@ -7,3 +7,5 @@ Aqui se guardan los workflows exportados (JSON). El contrato de entrada y salida
 - `flujos/flujoAsistenciaRag.json` (Dev3, RF04 y RF05)
 
 Reglas: las credenciales del proveedor de IA, PostgreSQL y Qdrant se configuran en n8n a partir de variables de entorno; nunca se guardan en el JSON exportado.
+
+La credencial de PostgreSQL del flujo de indexacion se crea en n8n con `npm run infraestructura:importarCredenciales` a partir de `DATABASE_URL`. El JSON del flujo solo guarda su nombre y su identificador (`postgresIncidentes`).
