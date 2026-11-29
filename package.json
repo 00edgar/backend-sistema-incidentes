@@ -10,7 +10,7 @@
   "scripts": {
     "iniciar": "node src/servidor.js",
     "desarrollo": "node --watch src/servidor.js",
-    "probar": "node --test",
+    "probar": "node --test --test-concurrency=1",
     "prisma:generar": "prisma generate",
     "prisma:migrar": "prisma migrate dev",
     "prisma:aplicarMigraciones": "prisma migrate deploy",
