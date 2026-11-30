@@ -11,9 +11,6 @@
     "iniciar": "node src/servidor.js",
     "desarrollo": "node --watch src/servidor.js",
     "probar": "node --test",
-    "prisma:generar": "prisma generate",
-    "prisma:migrar": "prisma migrate dev",
-    "prisma:aplicarMigraciones": "prisma migrate deploy",
     "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js",
     "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
     "infraestructura:prepararBaseDatos": "bash scripts/infraestructuraLocal/prepararBaseDatos.sh",
@@ -25,14 +22,10 @@
     "busquedaSemantica:calibrar": "node scripts/proveedorIaLocal/calibrarUmbralSimilitud.js --coleccion pruebasBusquedaSemantica"
   },
   "dependencies": {
-    "@prisma/client": "^5.22.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
     "pg": "^8.23.1",
     "zod": "^3.23.8"
-  },
-  "devDependencies": {
-    "prisma": "^5.22.0"
   }
 }
