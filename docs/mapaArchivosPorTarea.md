@@ -6,7 +6,9 @@ Archivos agrupados por responsable. Los que contienen `TODO` son los que hay que
 
 | Archivo | Historia ClickUp | RF |
 |---|---|---|
-| `seeds/datosArticulosConocimiento.sql` | 1.4.2 | RF02 |
+| `seeds/datosArticulosConocimiento.sql` | 1.4.1 y 1.4.2 | RF02 |
+| `verificacion/verificarArticulosConocimiento.sql` | 1.4.2 | RF02 |
+| `scripts/ejecutarScriptSql.js` | 1.4.2 | RF02 |
 | `scripts/mysqlLocal/` | 1.2 | Transversal |
 
 ## Dev2
