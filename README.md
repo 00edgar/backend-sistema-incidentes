@@ -17,7 +17,7 @@ src/adaptadores/    entrada/http (rutas, controladores, esquemasValidacion, midd
 src/configuracion/  variablesEntorno, clienteMySql, contenedorDependencias
 n8n/flujos/         workflows exportados (Flujo 1 y Flujo 2)
 pruebas/            pruebas unitarias y de integracion (node:test)
-docs/               arquitectura, contratos n8n, pruebas, informe, evidencias de API
+docs/               arquitectura, convenciones, decisiones tecnicas, contratos n8n, pruebas, informe, evidencias de API
 ```
 
 ## Puesta en marcha
@@ -34,6 +34,6 @@ Los endpoints sin programar responden `501`. Cada archivo indica su responsable 
 - El servidor cierra el pool al recibir `SIGINT` o `SIGTERM`.
 
 ## Normas
-- Nombres en camelCase y autodescriptivos (`docs/convencionesNombres.md`).
-- Flujo de ramas y PR en `docs/flujoGit.md`.
+- Convenciones de codigo, base de datos y Git: `docs/convenciones.md`.
+- Arquitectura: `docs/arquitectura.md`. Decisiones tecnicas: `docs/decisionesTecnicas.md`.
 - Credenciales solo en variables de entorno.
