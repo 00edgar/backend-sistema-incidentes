@@ -18,6 +18,9 @@ dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });
 const esquemaVariablesEntorno = z.object({
   PUERTO_BACKEND: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().default(''),
+  POSTGRES_CONEXIONES_MAXIMAS: z.coerce.number().int().positive().default(10),
+  POSTGRES_TIMEOUT_CONEXION_MILISEGUNDOS: z.coerce.number().int().positive().default(5000),
+  POSTGRES_TIMEOUT_CONSULTA_MILISEGUNDOS: z.coerce.number().int().positive().default(15000),
   ORIGEN_PERMITIDO_FRONTEND: z.string().default('http://localhost:5500'),
   N8N_URL_WEBHOOK_ASISTENTE_RAG: z.string().default(''),
   N8N_URL_WEBHOOK_INDEXACION: z.string().default(''),
@@ -32,7 +35,12 @@ export function cargarConfiguracion(entorno = process.env) {
   const v = esquemaVariablesEntorno.parse(entorno);
   return Object.freeze({
     puerto: v.PUERTO_BACKEND,
-    urlBaseDatos: v.DATABASE_URL,
+    baseDatos: {
+      url: v.DATABASE_URL,
+      conexionesMaximas: v.POSTGRES_CONEXIONES_MAXIMAS,
+      timeoutConexionMilisegundos: v.POSTGRES_TIMEOUT_CONEXION_MILISEGUNDOS,
+      timeoutConsultaMilisegundos: v.POSTGRES_TIMEOUT_CONSULTA_MILISEGUNDOS,
+    },
     origenPermitidoFrontend: v.ORIGEN_PERMITIDO_FRONTEND,
     n8n: {
       urlWebhookAsistenteRag: v.N8N_URL_WEBHOOK_ASISTENTE_RAG,
