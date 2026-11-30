@@ -27,6 +27,7 @@ Politica del equipo: la IA **orienta, da ejemplos parciales y revisa codigo**. N
 | 2026-11-27 | El backend no habla con Qdrant; toda la busqueda vectorial vive en flujos de n8n | Cliente de Qdrant dentro del backend | Propuesta de la IA, pendiente de confirmar por el equipo |
 | 2026-11-27 | Embeddings por una API compatible con OpenAI configurada por variables de entorno, con un proveedor local de pruebas para desarrollo | Proveedor fijo en el codigo | Propuesta de la IA, pendiente de confirmar por el equipo |
 | 2026-11-27 | Umbral de similitud configurable por `UMBRAL_SIMILITUD`; valor medido solo con el proveedor local de pruebas | Umbral fijo en el flujo | Propuesta de la IA, pendiente de recalibrar con el modelo real |
+| 2026-11-30 | Eliminar Prisma: PostgreSQL directo con el controlador `pg`, SQL parametrizado, adaptadores `repositorio...PostgreSQL` y migraciones SQL versionadas en base-datos | Mantener Prisma (decision del 2026-11-27, reemplazada por esta) | Dev1 |
 
 ## Registro diario
 - Dia 1 (27/11): plan en ClickUp sin Docker, esqueleto de arquitectura y repositorios en GitHub, y primeras historias de Dev1 (1.2, 1.3, 1.4 y 2.2) con pruebas ejecutadas en un entorno de prueba.

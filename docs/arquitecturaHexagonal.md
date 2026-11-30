@@ -1,6 +1,6 @@
 # Arquitectura hexagonal (puertos y adaptadores)
 
-El nucleo (dominio + casos de uso) no conoce Express, Prisma ni n8n. Todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
+El nucleo (dominio + casos de uso) no conoce Express, PostgreSQL ni n8n. Todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,7 @@ flowchart LR
     PS["Puertos de salida (contratos)"]
   end
   subgraph Salida["Adaptadores de salida"]
-    PRI["Repositorios Prisma -> PostgreSQL"]
+    PRI["Repositorios pg -> PostgreSQL"]
     N8N["Clientes n8n"]
   end
   FE["Frontend HTML/CSS/JS"] --> HTTP --> CU --> DOM
@@ -29,11 +29,11 @@ flowchart LR
 | Dominio | `dominio/` (entidades, constantes, reglas, errores) | No importa nada externo |
 | Aplicacion | `aplicacion/casosDeUso/`, `aplicacion/puertos/salida/` | Solo depende del dominio y de los puertos |
 | Adaptadores de entrada | `adaptadores/entrada/http/` (rutas, controladores, esquemasValidacion, middlewares) | Traduce HTTP a casos de uso; sin logica de negocio |
-| Adaptadores de salida | `adaptadores/salida/persistencia/prisma/`, `adaptadores/salida/orquestadorN8n/` | Implementan los puertos |
+| Adaptadores de salida | `adaptadores/salida/persistencia/postgresql/`, `adaptadores/salida/orquestadorN8n/` | Implementan los puertos |
 | Configuracion | `configuracion/` | Variables de entorno y raiz de composicion |
 
 ## Flujo de una peticion
-`Ruta -> validarEsquema (DTO) -> Controlador -> Caso de uso -> Puerto -> Adaptador (Prisma o n8n)`
+`Ruta -> validarEsquema (DTO) -> Controlador -> Caso de uso -> Puerto -> Adaptador (PostgreSQL o n8n)`
 
 ## Reglas de dependencia
 1. El dominio no importa de ninguna otra carpeta.

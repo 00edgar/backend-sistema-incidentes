@@ -2,7 +2,7 @@
 
 > Responsable: Dev2 | Historia ClickUp: 1.5.1 | RF01-RF08
 
-Este documento describe el modelo entidad-relación completo del sistema inteligente de análisis de incidentes tecnológicos, alineado con [prisma/schema.prisma](../prisma/schema.prisma) y PostgreSQL.
+Este documento describe el modelo entidad-relación completo del sistema inteligente de análisis de incidentes tecnológicos, alineado con las migraciones SQL del repositorio base-datos-sistema-incidentes y PostgreSQL.
 
 ## 1. Diagrama ER (Mermaid)
 
@@ -97,7 +97,7 @@ erDiagram
 
 ## 3. Tipos enumerados (PostgreSQL `ENUM`)
 
-| Enum | Valores en Prisma | Valores mapeados en PostgreSQL | Uso |
+| Enum | Nombre lógico | Valores mapeados en PostgreSQL | Uso |
 |---|---|---|---|
 | `EstadoIncidente` | `ABIERTO`, `EN_PROGRESO`, `RESUELTO`, `CERRADO` | `'Abierto'`, `'En progreso'`, `'Resuelto'`, `'Cerrado'` | Ciclo de vida del incidente (RF01, RF06). |
 | `PrioridadIncidente` | `BAJA`, `MEDIA`, `ALTA`, `CRITICA` | `'Baja'`, `'Media'`, `'Alta'`, `'Critica'` | Severidad e indicadores por prioridad (RF01, RF07). |

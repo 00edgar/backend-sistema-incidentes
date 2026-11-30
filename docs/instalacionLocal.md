@@ -31,7 +31,7 @@ Los puertos salen de `.env` (`DATABASE_URL`, `QDRANT_URL`, `N8N_URL_BASE`, `PUER
 6. `npm run infraestructura:iniciar`: arranca Qdrant y n8n en segundo plano y espera a que respondan. Los registros quedan en `.herramientasLocales/registros/`.
 7. Proveedor de IA (embeddings): usar Ollama u otro servicio con API compatible con OpenAI y configurar `PROVEEDOR_IA_URL_BASE`, `PROVEEDOR_IA_API_KEY` y `PROVEEDOR_IA_MODELO_EMBEDDINGS`. Para desarrollar sin proveedor real: `npm run proveedorIaLocal:iniciar` (ver `docs/busquedaSemantica.md`).
 8. `npm run infraestructura:verificar`: debe imprimir `Cumple` para PostgreSQL, Qdrant y n8n.
-9. Modelo de datos (Dev2): `npm run prisma:generar` y `npm run prisma:migrar`.
+9. Modelo de datos: en base-datos-sistema-incidentes ejecutar `npm run migrar` y `npm run cargarDatos`.
 10. Datos iniciales: repositorio `base-datos-sistema-incidentes` (`docs/instalacionLocal.md`).
 11. `npm run desarrollo` y abrir http://localhost:3000/api/salud, que responde `{"estado":"ok"}`.
 

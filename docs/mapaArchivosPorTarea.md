@@ -18,7 +18,7 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 
 | Archivo | Historia ClickUp | RF |
 |---|---|---|
-| `prisma/schema.prisma` | 1.5.2 | RF01-RF08 |
+| `migraciones/ (base-datos-sistema-incidentes)` | 1.5.2 | RF01-RF08 |
 | `scripts/ejecutarScriptsSql.js` | 1.7.2 | RF01, RF06 |
 | `src/adaptadores/entrada/http/controladores/controladorCalificaciones.js` | 2.6.2 | RF08 |
 | `src/adaptadores/entrada/http/controladores/controladorHistorialAsistencias.js` | 2.6.1 | RF08 |
@@ -29,8 +29,8 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 | `src/adaptadores/entrada/http/rutas/rutasCalificaciones.js` | 2.6.2 | RF08 |
 | `src/adaptadores/entrada/http/rutas/rutasHistorialAsistencias.js` | 2.6.1 | RF08 |
 | `src/adaptadores/entrada/http/rutas/rutasIndicadores.js` | 2.5.1 | RF06, RF07 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioCalificacionesPrisma.js` | 2.6.2 | RF08 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioIndicadoresPrisma.js` | 2.4 / 2.5 | RF06, RF07 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioCalificacionesPostgreSQL.js` | 2.6.2 | RF08 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioIndicadoresPostgreSQL.js` | 2.4 / 2.5 | RF06, RF07 |
 | `src/aplicacion/casosDeUso/asistenteIA/casoDeUsoCalificarRespuestaIA.js` | 2.6.2 | RF08 |
 | `src/aplicacion/casosDeUso/asistenteIA/casoDeUsoObtenerHistorialAsistencias.js` | 2.6.1 | RF08 |
 | `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerCategoriaMasRecurrente.js` | 2.5.1 | RF06, RF07 |
@@ -82,11 +82,11 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 | `src/adaptadores/entrada/http/rutas/rutasIncidentes.js` | 1.9 | RF01 |
 | `src/adaptadores/entrada/http/rutas/rutasSalud.js` | 1.8.2 | Transversal |
 | `src/adaptadores/salida/orquestadorN8n/clienteN8nAsistenteRag.js` | 2.7.2 | RF05 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioArticulosPrisma.js` | 1.10.2 | RF02 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioCategoriasPrisma.js` | 1.10.1 | RF01 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioConsultasIAPrisma.js` | 2.7.3 (escritura) y 2.6.1 (historial, Dev2) | RF05, RF08 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioIncidentesPrisma.js` | 1.9 | RF01 |
-| `src/adaptadores/salida/persistencia/prisma/repositorioUsuariosPrisma.js` | 1.10.1 | RF01 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioArticulosPostgreSQL.js` | 1.10.2 | RF02 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioCategoriasPostgreSQL.js` | 1.10.1 | RF01 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioConsultasIAPostgreSQL.js` | 2.7.3 (escritura) y 2.6.1 (historial, Dev2) | RF05, RF08 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioIncidentesPostgreSQL.js` | 1.9 | RF01 |
+| `src/adaptadores/salida/persistencia/postgresql/repositorioUsuariosPostgreSQL.js` | 1.10.1 | RF01 |
 | `src/aplicacion.js` | 1.8.2 | Transversal |
 | `src/aplicacion/casosDeUso/articulos/casoDeUsoCambiarEstadoArticulo.js` | 1.10.2 | RF02, RF03 |
 | `src/aplicacion/casosDeUso/articulos/casoDeUsoCrearArticulo.js` | 1.10.2 | RF02 |
@@ -105,7 +105,7 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 | `src/aplicacion/puertos/salida/puertoRepositorioConsultasIA.js` | 2.7.3 (escritura) y 2.6.1 (historial, Dev2) | RF05, RF08 |
 | `src/aplicacion/puertos/salida/puertoRepositorioIncidentes.js` | 1.9 | RF01 |
 | `src/aplicacion/puertos/salida/puertoRepositorioUsuarios.js` | 1.10.1 | RF01 |
-| `src/configuracion/clientePrisma.js` | 1.8.2 | Transversal |
+| `src/configuracion/clientePostgreSQL.js` | 1.8.2 | Transversal |
 | `src/configuracion/contenedorDependencias.js` | 1.8.2 | Transversal |
 | `src/configuracion/variablesEntorno.js` | 1.8.2 | Transversal |
 | `src/dominio/constantes/estadosArticulo.js` | 1.10.2 | RF02 |
