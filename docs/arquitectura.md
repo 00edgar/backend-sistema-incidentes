@@ -1,6 +1,6 @@
-# Arquitectura hexagonal (puertos y adaptadores)
+# Arquitectura
 
-El nucleo (dominio + casos de uso) no conoce Express, MySQL ni n8n. Todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
+Hexagonal (puertos y adaptadores). El nucleo (dominio y casos de uso) no conoce Express, MySQL ni n8n: todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
 
 ```mermaid
 flowchart LR
@@ -49,3 +49,25 @@ flowchart LR
 4. Implementar el metodo en el adaptador de salida.
 5. Esquema de validacion, controlador y ruta.
 6. Registrar todo en `contenedorDependencias.js` y en `aplicacion.js`.
+
+## Errores del API
+Formato: `{ "error": { "codigo", "mensaje", "detalles" } }`.
+| Codigo HTTP | Codigo de error | Causa |
+|---|---|---|
+| 400 | `VALIDACION_FALLIDA` | Datos de entrada invalidos |
+| 400 | `INTEGRIDAD_DE_DATOS` | Llave foranea, CHECK, nulo o longitud en MySQL |
+| 404 | `NO_ENCONTRADO`, `RUTA_NO_ENCONTRADA` | Recurso o ruta inexistente |
+| 409 | `CONFLICTO_DE_DATOS` | Duplicado o registro en uso |
+| 409 | `REGLA_DE_NEGOCIO` | Operacion no permitida por el dominio |
+| 501 | `NO_IMPLEMENTADO` | Endpoint pendiente |
+| 502 | `SERVICIO_EXTERNO` | n8n, Qdrant o el proveedor de modelos fallan |
+| 503 | `BASE_DE_DATOS_NO_DISPONIBLE` | MySQL no responde |
+| 500 | `ERROR_INTERNO` | Error inesperado, sin detalles internos |
+
+## Servicios
+| Servicio | Puerto | Lo usa |
+|---|---|---|
+| MySQL | 3306 | Backend, mediante `mysql2` |
+| n8n | 5678 | Backend, mediante webhooks |
+| Qdrant | 6333 | Solo n8n |
+| Proveedor de modelos | `PROVEEDOR_MODELO_URL_BASE` | Solo n8n |
