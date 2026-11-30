@@ -30,4 +30,4 @@ docs/           diagramaEntidadRelacion.md, instalacionLocal.md
 - Un bloqueo de MySQL (`GET_LOCK`) evita que dos ejecuciones corran a la vez.
 
 Datos iniciales minimos: 150 incidentes, 25 articulos tecnicos, 5 categorias y 10 usuarios (sinteticos y documentados).
-Cada archivo indica su responsable y su historia de ClickUp. Normas en `docs/convencionesNombres.md` y `docs/flujoGit.md`.
+Cada archivo indica su responsable y su historia de ClickUp. Normas en `docs/convenciones.md`.
