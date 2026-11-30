@@ -1,0 +1,24 @@
+{
+  "name": "base-datos-sistema-incidentes",
+  "version": "0.1.0",
+  "description": "Migraciones SQL, datos iniciales y verificaciones de MySQL del sistema de analisis de incidentes",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "mysql:instalar": "bash scripts/mysqlLocal/instalarMySql.sh",
+    "mysql:iniciar": "bash scripts/mysqlLocal/iniciarMySql.sh",
+    "mysql:prepararBaseDatos": "bash scripts/mysqlLocal/prepararBaseDatos.sh",
+    "mysql:verificar": "node scripts/mysqlLocal/verificarMySql.js",
+    "migrar": "node scripts/migrar.js aplicar",
+    "migrar:estado": "node scripts/migrar.js estado",
+    "sembrar": "node scripts/cargarDatosIniciales.js",
+    "probar": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mysql2": "^3.11.3"
+  }
+}
