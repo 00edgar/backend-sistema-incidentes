@@ -6,16 +6,16 @@
  * TODO: Cuando crees un caso de uso, repositorio o controlador nuevo, registralo aqui.
  */
 
-import { RepositorioIncidentesPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioIncidentesPrisma.js';
-import { RepositorioUsuariosPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioUsuariosPrisma.js';
-import { RepositorioCategoriasPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioCategoriasPrisma.js';
-import { RepositorioArticulosPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioArticulosPrisma.js';
-import { RepositorioConsultasIAPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioConsultasIAPrisma.js';
-import { RepositorioCalificacionesPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioCalificacionesPrisma.js';
-import { RepositorioIndicadoresPrisma } from '../adaptadores/salida/persistencia/prisma/repositorioIndicadoresPrisma.js';
+import { RepositorioIncidentesPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioIncidentesPostgreSQL.js';
+import { RepositorioUsuariosPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioUsuariosPostgreSQL.js';
+import { RepositorioCategoriasPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioCategoriasPostgreSQL.js';
+import { RepositorioArticulosPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioArticulosPostgreSQL.js';
+import { RepositorioConsultasIAPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioConsultasIAPostgreSQL.js';
+import { RepositorioCalificacionesPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioCalificacionesPostgreSQL.js';
+import { RepositorioIndicadoresPostgreSQL } from '../adaptadores/salida/persistencia/postgresql/repositorioIndicadoresPostgreSQL.js';
 import { ClienteN8nAsistenteRag } from '../adaptadores/salida/orquestadorN8n/clienteN8nAsistenteRag.js';
 import { ClienteN8nIndexacion } from '../adaptadores/salida/orquestadorN8n/clienteN8nIndexacion.js';
-import { crearObtenerClientePrisma } from './clientePrisma.js';
+import { crearClientePostgreSQL } from './clientePostgreSQL.js';
 import { CasoDeUsoRegistrarIncidente } from '../aplicacion/casosDeUso/incidentes/casoDeUsoRegistrarIncidente.js';
 import { CasoDeUsoListarIncidentes } from '../aplicacion/casosDeUso/incidentes/casoDeUsoListarIncidentes.js';
 import { CasoDeUsoObtenerIncidentePorId } from '../aplicacion/casosDeUso/incidentes/casoDeUsoObtenerIncidentePorId.js';
@@ -47,16 +47,16 @@ import { ControladorCalificaciones } from '../adaptadores/entrada/http/controlad
 import { ControladorIndicadores } from '../adaptadores/entrada/http/controladores/controladorIndicadores.js';
 
 export function construirContenedorDependencias(configuracion) {
-  const obtenerClientePrisma = crearObtenerClientePrisma(configuracion);
+  const clientePostgreSQL = crearClientePostgreSQL(configuracion.baseDatos);
 
   // Adaptadores de salida (implementan los puertos)
-  const repositorioIncidentes = new RepositorioIncidentesPrisma({ obtenerClientePrisma });
-  const repositorioUsuarios = new RepositorioUsuariosPrisma({ obtenerClientePrisma });
-  const repositorioCategorias = new RepositorioCategoriasPrisma({ obtenerClientePrisma });
-  const repositorioArticulos = new RepositorioArticulosPrisma({ obtenerClientePrisma });
-  const repositorioConsultasIA = new RepositorioConsultasIAPrisma({ obtenerClientePrisma });
-  const repositorioCalificaciones = new RepositorioCalificacionesPrisma({ obtenerClientePrisma });
-  const repositorioIndicadores = new RepositorioIndicadoresPrisma({ obtenerClientePrisma });
+  const repositorioIncidentes = new RepositorioIncidentesPostgreSQL({ clientePostgreSQL });
+  const repositorioUsuarios = new RepositorioUsuariosPostgreSQL({ clientePostgreSQL });
+  const repositorioCategorias = new RepositorioCategoriasPostgreSQL({ clientePostgreSQL });
+  const repositorioArticulos = new RepositorioArticulosPostgreSQL({ clientePostgreSQL });
+  const repositorioConsultasIA = new RepositorioConsultasIAPostgreSQL({ clientePostgreSQL });
+  const repositorioCalificaciones = new RepositorioCalificacionesPostgreSQL({ clientePostgreSQL });
+  const repositorioIndicadores = new RepositorioIndicadoresPostgreSQL({ clientePostgreSQL });
   const asistenteRag = new ClienteN8nAsistenteRag({ configuracionN8n: configuracion.n8n });
   const indexadorArticulos = new ClienteN8nIndexacion({ configuracionN8n: configuracion.n8n });
   const configuracionAsistente = configuracion.asistente;
@@ -96,5 +96,5 @@ export function construirContenedorDependencias(configuracion) {
     controladorIndicadores: new ControladorIndicadores({ obtenerTotalPorPeriodo, obtenerDistribucionPorCategoria, obtenerTendenciaTemporal, obtenerTasaResolucion, obtenerTiempoPromedioResolucion, obtenerCategoriaMasRecurrente, obtenerDistribucionPorPrioridad }),
   };
 
-  return { controladores };
+  return { controladores, cerrarRecursos: () => clientePostgreSQL.cerrar() };
 }

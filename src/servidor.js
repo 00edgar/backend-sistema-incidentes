@@ -9,9 +9,18 @@ import { construirContenedorDependencias } from './configuracion/contenedorDepen
 import { crearAplicacion } from './aplicacion.js';
 
 const configuracion = cargarConfiguracion();
-const { controladores } = construirContenedorDependencias(configuracion);
+const { controladores, cerrarRecursos } = construirContenedorDependencias(configuracion);
 const aplicacion = crearAplicacion({ configuracion, controladores });
 
-aplicacion.listen(configuracion.puerto, () => {
+const servidorHttp = aplicacion.listen(configuracion.puerto, () => {
   console.log(`Backend escuchando en http://localhost:${configuracion.puerto}`);
 });
+
+for (const senal of ['SIGINT', 'SIGTERM']) {
+  process.once(senal, () => {
+    servidorHttp.close(async () => {
+      await cerrarRecursos();
+      process.exit(0);
+    });
+  });
+}
