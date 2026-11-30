@@ -1,14 +1,4 @@
-## Historia de ClickUp
-<!-- Ejemplo: 1.9.1 - POST incidente, GET listado y GET por id -->
+## Historia
 
-## Que cambia
+## Cambios
 -
-
-## Como se probo
--
-
-## Lista de verificacion
-- [ ] Rama con formato `feature/...`, `fix/...` o `integracion/...`
-- [ ] Commits pequenos y claros
-- [ ] Sin claves ni credenciales en el codigo
-- [ ] Revision cruzada pedida a otro integrante
