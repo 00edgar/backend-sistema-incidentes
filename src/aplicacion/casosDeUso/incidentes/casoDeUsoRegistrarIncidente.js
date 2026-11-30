@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Registra un incidente validando que existan la categoria y el usuario. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Registra un incidente validando que existan la categoria y el usuario. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev3 | Historia ClickUp: 1.9.1 | RF01
  *

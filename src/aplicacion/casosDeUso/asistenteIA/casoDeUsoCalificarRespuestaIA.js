@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Guarda la calificacion de 1 a 5 de una respuesta. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Guarda la calificacion de 1 a 5 de una respuesta. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev2 | Historia ClickUp: 2.6.2 | RF08
  *

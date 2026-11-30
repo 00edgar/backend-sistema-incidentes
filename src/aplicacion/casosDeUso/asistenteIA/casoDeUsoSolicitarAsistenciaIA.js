@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Flujo completo: valida la descripcion, crea consulta Pendiente, llama a n8n, valida las fuentes y persiste respuesta y estado final. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Flujo completo: valida la descripcion, crea consulta Pendiente, llama a n8n, valida las fuentes y persiste respuesta y estado final. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev3 | Historia ClickUp: 2.7.1 / 2.7.2 / 2.7.3 | RF05, RF08
  *

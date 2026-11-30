@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Indicador 5. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Indicador 5. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev2 | Historia ClickUp: 2.5.1 | RF06, RF07
  *

@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Historial de consultas de un incidente con sus fuentes. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Historial de consultas de un incidente con sus fuentes. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev2 | Historia ClickUp: 2.6.1 | RF08
  *

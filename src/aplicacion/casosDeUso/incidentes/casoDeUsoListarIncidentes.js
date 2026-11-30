@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Lista incidentes con filtros. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Lista incidentes con filtros. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev3 | Historia ClickUp: 1.9.1 | RF01
  *

@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Dispara el Flujo 1 de n8n para indexar o actualizar articulos. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Dispara el Flujo 1 de n8n para indexar o actualizar articulos. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev1 | Historia ClickUp: 2.1.3 | RF03
  *

@@ -1,5 +1,5 @@
 /**
- * CASO DE USO. Activa o desactiva un articulo; al desactivar pide al Flujo 1 sacarlo del indice. Orquesta reglas de dominio y puertos; no conoce Express ni Prisma.
+ * CASO DE USO. Activa o desactiva un articulo; al desactivar pide al Flujo 1 sacarlo del indice. Orquesta reglas de dominio y puertos; no conoce Express ni PostgreSQL.
  *
  * Responsable: Dev3 | Historia ClickUp: 1.10.2 | RF02, RF03
  *
