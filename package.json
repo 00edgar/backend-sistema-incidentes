@@ -5,12 +5,13 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "iniciar": "node src/servidor.js",
     "desarrollo": "node --watch src/servidor.js",
-    "probar": "node --test --test-concurrency=1"
+    "probar": "node --test --test-concurrency=1",
+    "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
