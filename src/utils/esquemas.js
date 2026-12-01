@@ -9,7 +9,7 @@ import {
   PUNTUACION_MINIMA,
 } from '../models/constantes.js';
 import {
-  entero, fecha, listaDe, opcion, texto, validar,
+  booleano, entero, fecha, listaDe, opcion, texto, validar,
 } from './validador.js';
 
 const reglaId = (campo) => (datos) => validar(datos, { [campo]: entero({ positivo: true }) });
@@ -35,17 +35,33 @@ export const esquemaFiltrosIncidentes = {
   query: (datos) => validar(datos, {}, { conservarOtros: true }),
 };
 
+const reglasContenidoArticulo = () => ({
+  titulo: texto({ maximo: 200 }),
+  problema: texto(),
+  sintomas: texto(),
+  causa: texto(),
+  solucion: texto(),
+  verificado: booleano({ obligatorio: false }),
+});
+
 export const esquemaCrearArticulo = {
-  body: (datos) => validar(datos, {}, { conservarOtros: true }),
+  body: (datos) => validar(datos, {
+    ...reglasContenidoArticulo(),
+    estado: opcion(LISTA_ESTADOS_ARTICULO, { obligatorio: false }),
+  }),
 };
 
 export const esquemaEditarArticulo = {
   params: reglaId('idArticulo'),
-  body: (datos) => validar(datos, {}, { conservarOtros: true }),
+  body: (datos) => validar(datos, reglasContenidoArticulo()),
 };
 
 export const esquemaFiltrosArticulos = {
-  query: (datos) => validar(datos, {}, { conservarOtros: true }),
+  query: (datos) => validar(datos, {
+    estado: opcion(LISTA_ESTADOS_ARTICULO, { obligatorio: false }),
+    verificado: booleano({ obligatorio: false }),
+    texto: texto({ obligatorio: false, maximo: 100 }),
+  }),
 };
 
 export const esquemaCambiarEstadoArticulo = {

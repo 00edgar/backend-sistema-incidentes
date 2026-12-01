@@ -1,9 +1,10 @@
 import {
+  ESTADOS_ARTICULO,
   LISTA_MODOS_INDEXACION,
   MAXIMO_IDS_POR_SOLICITUD_INDEXACION,
   MODOS_INDEXACION,
 } from '../models/constantes.js';
-import { ErrorDeValidacion, ErrorNoImplementado } from '../models/errores.js';
+import { ErrorDeValidacion, ErrorNoEncontrado } from '../models/errores.js';
 
 export class ServicioArticulos {
   constructor({ repositorioArticulos, indexadorArticulos }) {
@@ -11,20 +12,35 @@ export class ServicioArticulos {
     this.indexadorArticulos = indexadorArticulos;
   }
 
-  async listar(filtros) {
-    throw new ErrorNoImplementado('ServicioArticulos.listar');
+  listar(filtros) {
+    return this.repositorioArticulos.listar(filtros);
   }
 
-  async crear(entrada) {
-    throw new ErrorNoImplementado('ServicioArticulos.crear');
+  crear(entrada) {
+    return this.repositorioArticulos.crear({
+      ...entrada,
+      estado: entrada.estado ?? ESTADOS_ARTICULO.ACTIVO,
+      verificado: entrada.verificado ?? false,
+    });
   }
 
-  async editar(entrada) {
-    throw new ErrorNoImplementado('ServicioArticulos.editar');
+  async editar({ idArticulo, ...contenido }) {
+    const articulo = await this.exigirArticulo(idArticulo);
+    return this.repositorioArticulos.editar(idArticulo, {
+      ...contenido,
+      verificado: contenido.verificado ?? articulo.verificado,
+    });
   }
 
-  async cambiarEstado(entrada) {
-    throw new ErrorNoImplementado('ServicioArticulos.cambiarEstado');
+  async cambiarEstado({ idArticulo, estado }) {
+    await this.exigirArticulo(idArticulo);
+    return this.repositorioArticulos.cambiarEstado(idArticulo, estado);
+  }
+
+  async exigirArticulo(idArticulo) {
+    const articulo = await this.repositorioArticulos.obtenerPorId(idArticulo);
+    if (!articulo) throw new ErrorNoEncontrado('El articulo solicitado no existe.');
+    return articulo;
   }
 
   async solicitarIndexacion({ modo, idsArticulos = [] }) {

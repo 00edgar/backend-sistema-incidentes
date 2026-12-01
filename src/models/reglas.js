@@ -1,4 +1,6 @@
-import { ESTADOS_INCIDENTE, PUNTUACION_MAXIMA, PUNTUACION_MINIMA } from './constantes.js';
+import {
+  ESTADOS_ARTICULO, ESTADOS_INCIDENTE, PUNTUACION_MAXIMA, PUNTUACION_MINIMA,
+} from './constantes.js';
 import { ErrorDeValidacion, ErrorNoImplementado } from './errores.js';
 
 export function validarPuntuacion(puntuacion) {
@@ -20,5 +22,5 @@ export function esTransicionPermitida(estadoActual, estadoNuevo) {
 }
 
 export function esArticuloElegibleComoFuente(articulo) {
-  throw new ErrorNoImplementado('esArticuloElegibleComoFuente');
+  return articulo?.estado === ESTADOS_ARTICULO.ACTIVO && articulo?.verificado === true;
 }

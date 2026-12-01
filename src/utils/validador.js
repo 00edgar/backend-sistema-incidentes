@@ -60,6 +60,17 @@ export function opcion(valoresPermitidos, { obligatorio = true, ignorarMayuscula
   };
 }
 
+export function booleano({ obligatorio = true } = {}) {
+  return (valor, campo) => {
+    if (estaVacio(valor)) {
+      return obligatorio ? { error: `${campo} es obligatorio.` } : { valor: FALTANTE };
+    }
+    if (valor === true || valor === 'true') return { valor: true };
+    if (valor === false || valor === 'false') return { valor: false };
+    return { error: `${campo} debe ser verdadero o falso.` };
+  };
+}
+
 export function fecha({ obligatorio = false } = {}) {
   return (valor, campo) => {
     if (estaVacio(valor)) {
