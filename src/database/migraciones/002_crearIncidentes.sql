@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS incidentes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo VARCHAR(160) NOT NULL,
+  descripcion TEXT NOT NULL,
+  idCategoria INT UNSIGNED NOT NULL,
+  prioridad ENUM('Baja', 'Media', 'Alta', 'Critica') NOT NULL,
+  estado ENUM('Abierto', 'En progreso', 'Resuelto', 'Cerrado') NOT NULL DEFAULT 'Abierto',
+  fechaCreacion DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  fechaCierre DATETIME(3) NULL,
+  idUsuarioResponsable INT UNSIGNED NOT NULL,
+  CONSTRAINT pk_incidentes PRIMARY KEY (id),
+  CONSTRAINT fk_incidentes_categoria FOREIGN KEY (idCategoria) REFERENCES categorias (id) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT fk_incidentes_usuario_responsable FOREIGN KEY (idUsuarioResponsable) REFERENCES usuarios (id) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT ck_incidentes_titulo_no_vacio CHECK (CHAR_LENGTH(TRIM(titulo)) > 0),
+  CONSTRAINT ck_incidentes_descripcion_no_vacia CHECK (CHAR_LENGTH(TRIM(descripcion)) > 0),
+  CONSTRAINT ck_incidentes_cierre_posterior_a_creacion CHECK (fechaCierre IS NULL OR fechaCierre >= fechaCreacion),
+  INDEX ix_incidentes_categoria (idCategoria),
+  INDEX ix_incidentes_usuario_responsable (idUsuarioResponsable),
+  INDEX ix_incidentes_prioridad (prioridad),
+  INDEX ix_incidentes_estado (estado),
+  INDEX ix_incidentes_fecha_creacion (fechaCreacion)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
