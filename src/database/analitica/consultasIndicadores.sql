@@ -1,13 +1,8 @@
--- Responsable: Dev2 | Historia ClickUp: 2.4.1, 2.4.2 y 2.4.3 | RF06
--- Consultas SQL analiticas reales para MySQL 8.
--- Cambie las variables siguientes antes de ejecutar el archivo:
--- NULL aplica el filtro completo; una fecha usa formato 'AAAA-MM-DD'.
 SET @fechaInicio = NULL;
 SET @fechaFin = NULL;
 SET @categoriaId = NULL;
 SET @prioridad = NULL;
 
--- 1) Total de incidentes segun los filtros aplicados.
 SELECT COUNT(*) AS totalIncidentes
 FROM incidentes AS incidente
 WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
@@ -15,7 +10,6 @@ WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
   AND (@categoriaId IS NULL OR incidente.idCategoria = @categoriaId)
   AND (@prioridad IS NULL OR incidente.prioridad = @prioridad);
 
--- 2) Distribucion por categoria con cantidad y porcentaje.
 WITH conteoFiltrado AS (
   SELECT COUNT(*) AS totalIncidentes
   FROM incidentes AS incidente
@@ -49,7 +43,6 @@ FROM conteoCategorias
 CROSS JOIN conteoFiltrado
 ORDER BY conteoCategorias.cantidadIncidentes DESC, conteoCategorias.nombre;
 
--- 3) Tasa de resolucion: resueltos/cerrados sobre el total.
 WITH conteoFiltrado AS (
   SELECT COUNT(*) AS totalIncidentes,
          SUM(CASE
@@ -71,7 +64,6 @@ SELECT totalIncidentes,
        ) AS porcentajeResolucion
 FROM conteoFiltrado;
 
--- 4) Tendencia temporal diaria.
 SELECT DATE(fechaCreacion) AS fechaDia,
        COUNT(*) AS cantidadIncidentes
 FROM incidentes AS incidente
@@ -82,7 +74,6 @@ WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
 GROUP BY DATE(fechaCreacion)
 ORDER BY fechaDia;
 
--- 4) Tendencia temporal semanal.
 SELECT YEARWEEK(fechaCreacion, 1) AS semanaAnio,
        COUNT(*) AS cantidadIncidentes
 FROM incidentes AS incidente
@@ -93,7 +84,6 @@ WHERE (@fechaInicio IS NULL OR incidente.fechaCreacion >= @fechaInicio)
 GROUP BY YEARWEEK(fechaCreacion, 1)
 ORDER BY semanaAnio;
 
--- 5) Tiempo promedio de resolucion en horas por categoria.
 SELECT categoria.id AS categoriaId,
        categoria.nombre AS nombreCategoria,
        ROUND(AVG(TIMESTAMPDIFF(
@@ -113,7 +103,6 @@ JOIN incidentes AS incidente
 GROUP BY categoria.id, categoria.nombre
 ORDER BY promedioHorasResolucion DESC;
 
--- 6) Categoria con mayor recurrencia.
 WITH conteoCategorias AS (
   SELECT categoria.id AS categoriaId,
          categoria.nombre AS nombreCategoria,
@@ -148,7 +137,6 @@ CROSS JOIN conteoFiltrado
 ORDER BY conteoCategorias.cantidadIncidentes DESC, conteoCategorias.nombreCategoria
 LIMIT 1;
 
--- 7) Distribucion y analisis por prioridad.
 WITH conteoFiltrado AS (
   SELECT COUNT(*) AS totalIncidentes
   FROM incidentes AS incidente

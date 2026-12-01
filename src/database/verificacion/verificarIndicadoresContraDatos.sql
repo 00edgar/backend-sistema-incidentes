@@ -1,7 +1,3 @@
--- Responsable: Dev2 | Historia ClickUp: 2.4.3 | RF06
--- Comprobaciones independientes contra los datos iniciales sembrados.
-
--- Conteo de registros en catalogos e incidentes historicos.
 SELECT
   (SELECT COUNT(*) FROM categorias) AS totalCategorias,
   (SELECT COUNT(*) FROM usuarios) AS totalUsuarios,
@@ -10,7 +6,6 @@ SELECT
      FROM incidentes
     WHERE estado IN ('Resuelto', 'Cerrado')) AS totalResueltosOCerrados;
 
--- Estados y fechas obligatorias.
 SELECT COUNT(*) AS incidentesResueltosConFechaInvalida
 FROM incidentes
 WHERE estado IN ('Resuelto', 'Cerrado')
@@ -21,7 +16,6 @@ FROM incidentes
 WHERE (estado NOT IN ('Resuelto', 'Cerrado') AND fechaCierre IS NOT NULL)
    OR (estado IN ('Resuelto', 'Cerrado') AND fechaCierre IS NULL);
 
--- Cantidad y porcentaje por categoria. La suma redondeada debe ser 100.
 WITH conteoPorCategoria AS (
   SELECT categoria.id AS categoriaId,
          categoria.nombre AS nombreCategoria,
@@ -59,7 +53,6 @@ FROM (
   GROUP BY categoria.id
 ) AS categoriasCalculadas;
 
--- Cantidad y porcentaje por prioridad. La suma redondeada debe ser 100.
 WITH conteoPorPrioridad AS (
   SELECT incidente.prioridad,
          COUNT(*) AS cantidadIncidentes,

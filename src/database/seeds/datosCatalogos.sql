@@ -1,7 +1,3 @@
--- Responsable: Dev2 | Historia ClickUp: 1.7.1 | RF01, RF06
--- Datos iniciales sinteticos: 5 categorias y 10 usuarios.
--- Los datos son exclusivamente de prueba y permiten repetir la carga con INSERT IGNORE.
-
 INSERT IGNORE INTO categorias (nombre, descripcion) VALUES
   ('Software', 'Problemas de aplicaciones y sistemas de software'),
   ('Hardware', 'Fallas de equipos fisicos y dispositivos'),

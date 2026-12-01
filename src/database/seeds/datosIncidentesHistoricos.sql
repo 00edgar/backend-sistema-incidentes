@@ -1,7 +1,3 @@
--- Responsable: Dev2 | Historia ClickUp: 1.7.2 | RF01, RF06
--- Datos iniciales sinteticos: 150 incidentes historicos.
--- Los estados y prioridades varian; solo Resuelto y Cerrado tienen fechaCierre.
-
 WITH RECURSIVE numeros AS (
   SELECT 1 AS numero
   UNION ALL
