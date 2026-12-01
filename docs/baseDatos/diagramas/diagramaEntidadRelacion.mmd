@@ -1,0 +1,67 @@
+erDiagram
+  usuarios ||--o{ incidentes : "es responsable de"
+  categorias ||--o{ incidentes : "clasifica"
+  incidentes ||--o{ consultas_asistente : "origina"
+  consultas_asistente ||--o{ respuestas_asistente : "recibe"
+  respuestas_asistente ||--o{ fuentes_respuesta : "cita"
+  articulos_conocimiento ||--o{ fuentes_respuesta : "es fuente"
+  respuestas_asistente ||--o{ calificaciones : "es calificada con"
+
+  usuarios {
+    int id PK
+    varchar nombre
+    varchar correo UK
+    varchar area
+  }
+  categorias {
+    int id PK
+    varchar nombre UK
+    varchar descripcion
+  }
+  incidentes {
+    int id PK
+    varchar titulo
+    text descripcion
+    int idCategoria FK
+    enum prioridad "Baja, Media, Alta, Critica"
+    enum estado "Abierto, En progreso, Resuelto, Cerrado"
+    datetime fechaCreacion
+    datetime fechaCierre
+    int idUsuarioResponsable FK
+  }
+  articulos_conocimiento {
+    int id PK
+    varchar titulo
+    text problema
+    text sintomas
+    text causa
+    text solucion
+    datetime fecha
+    enum estado "Activo, Inactivo"
+    tinyint verificado
+  }
+  consultas_asistente {
+    int id PK
+    int idIncidente FK
+    text pregunta
+    datetime fecha
+    enum estado "Pendiente, Respondida, Sin resultados, Error"
+  }
+  respuestas_asistente {
+    int id PK
+    int idConsulta FK
+    text respuesta
+    datetime fecha
+  }
+  fuentes_respuesta {
+    int id PK
+    int idRespuesta FK
+    int idArticulo FK
+    double similitud
+  }
+  calificaciones {
+    int id PK
+    int idRespuesta FK
+    tinyint puntuacion
+    varchar comentario
+  }
