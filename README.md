@@ -5,12 +5,12 @@ Migraciones SQL, datos iniciales, consultas analiticas y verificaciones del sist
 ## Estructura
 ```
 migraciones/    001 a 004: tablas, llaves, indices y restricciones CHECK (SQL versionado)
-seeds/          datosCatalogos.sql, datosArticulosConocimiento.sql, datosIncidentesHistoricos.sql
+seeds/          datosCatalogos.sql, datosArticulosConocimiento.sql (listo), datosIncidentesHistoricos.sql
 analitica/      consultasIndicadores.sql (los 7 indicadores, SQL real)
-verificacion/   verificarIntegridadDatos.sql, verificarIndicadoresContraDatos.sql
-scripts/        migrar.js, cargarDatosIniciales.js, migraciones/ (ejecutor), comun/ (conexion), mysqlLocal/ (instalacion y arranque)
+verificacion/   verificarArticulosConocimiento.sql, verificarIntegridadDatos.sql, verificarIndicadoresContraDatos.sql
+scripts/        migrar.js, ejecutarScriptSql.js, cargarDatosIniciales.js, migraciones/ (ejecutor), comun/ (conexion), mysqlLocal/ (instalacion y arranque)
 pruebas/        pruebas del ejecutor y de las restricciones contra MySQL real (node:test)
-docs/           diagramaEntidadRelacion.md, instalacionLocal.md
+docs/           datosArticulosConocimiento.md, diagramaEntidadRelacion.md, instalacionLocal.md
 ```
 
 ## Uso
@@ -20,8 +20,9 @@ docs/           diagramaEntidadRelacion.md, instalacionLocal.md
 4. `npm run mysql:prepararBaseDatos` crea la base y el usuario del proyecto.
 5. `npm run mysql:verificar` debe imprimir `Cumple`.
 6. `npm run migrar` aplica las migraciones; `npm run migrar:estado` muestra cuales estan aplicadas, pendientes o modificadas.
-7. `npm run sembrar` carga los datos iniciales (pendiente de programar, historia 1.7.2).
-8. `npm run probar` ejecuta las pruebas contra MySQL real (se omiten con aviso si MySQL no responde).
+7. `npm run articulos:cargar` y `npm run articulos:verificar` cargan y validan los 25 articulos.
+8. `npm run sembrar` carga todos los datos iniciales (pendiente de programar, historia 1.7.2).
+9. `npm run probar` ejecuta las pruebas contra MySQL real (se omiten con aviso si MySQL no responde).
 
 ## Reglas de migraciones
 - Nombre `NNN_nombreEnCamelCase.sql`, numeracion consecutiva y sin repetidos.
@@ -29,5 +30,5 @@ docs/           diagramaEntidadRelacion.md, instalacionLocal.md
 - MySQL no puede revertir sentencias DDL dentro de una transaccion, por eso cada migracion usa `CREATE TABLE IF NOT EXISTS` y se puede repetir sin riesgo si fallo a la mitad. Solo se registra como aplicada cuando termina bien.
 - Un bloqueo de MySQL (`GET_LOCK`) evita que dos ejecuciones corran a la vez.
 
-Datos iniciales minimos: 150 incidentes, 25 articulos tecnicos, 5 categorias y 10 usuarios (sinteticos y documentados).
+Datos iniciales: 5 categorias, 10 usuarios, incidentes historicos y 25 articulos tecnicos (sinteticos).
 Cada archivo indica su responsable y su historia de ClickUp. Normas en `docs/convenciones.md`.

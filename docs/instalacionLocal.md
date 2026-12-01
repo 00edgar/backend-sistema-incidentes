@@ -1,6 +1,6 @@
 # Instalacion local de MySQL (sin contenedores)
 
-Version probada: MySQL 8.0.46 en Ubuntu 24.04. Se requiere 8.0.16 o superior porque desde esa version MySQL aplica las restricciones CHECK.
+Requiere MySQL 8.0.16 o superior: desde esa version MySQL aplica las restricciones CHECK.
 
 ## Linux, Ubuntu, Debian y WSL2
 ```bash
@@ -24,7 +24,7 @@ npm run migrar
 2. Abrir MySQL Shell o el cliente `mysql` como root y ejecutar el contenido de `scripts/mysqlLocal/crearBaseDatosYUsuario.sql` reemplazando los marcadores: `__BASE_DATOS__` (por ejemplo `incidentes`), `__USUARIO__`, `__CLAVE__` y `__PATRON_BASES_DE_PRUEBA__` (por ejemplo `incidentes\\_prueba\\_%`).
 3. En PowerShell: `npm install`, `npm run mysql:verificar` y `npm run migrar`.
 
-Los scripts `.sh` solo se probaron en Linux; en Windows la ruta recomendada es WSL2.
+Los scripts `.sh` requieren bash: en Windows usar WSL2.
 
 ## Puertos por defecto
 | Servicio | Puerto |
@@ -35,7 +35,7 @@ Los scripts `.sh` solo se probaron en Linux; en Windows la ruta recomendada es W
 | Qdrant | 6333 |
 | n8n | 5678 |
 
-Qdrant y n8n se instalan segun la guia `docs/instalacionLocal.md` del repositorio backend (historia 1.2, pendiente).
+Qdrant y n8n se instalan desde el repositorio `backend-sistema-incidentes` (`npm run infraestructura:instalar`, ver su `docs/instalacionLocal.md`).
 
 ## Problemas frecuentes
 | Sintoma | Causa y solucion |
