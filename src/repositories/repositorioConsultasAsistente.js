@@ -1,20 +1,35 @@
-import { ErrorNoImplementado } from '../models/errores.js';
-
 export class RepositorioConsultasAsistente {
   constructor({ clienteMySql }) {
     this.clienteMySql = clienteMySql;
   }
 
-  async crearPendiente(datosConsulta) {
-    throw new ErrorNoImplementado('RepositorioConsultasAsistente.crearPendiente');
+  async crearPendiente({ idIncidente, pregunta }) {
+    const { idInsertado } = await this.clienteMySql.ejecutar(
+      "INSERT INTO consultas_asistente (idIncidente, pregunta, estado) VALUES (?, ?, 'Pendiente')",
+      [idIncidente, pregunta],
+    );
+    return { id: Number(idInsertado), idIncidente, pregunta, estado: 'Pendiente' };
   }
 
-  async registrarRespuesta(datosRespuesta) {
-    throw new ErrorNoImplementado('RepositorioConsultasAsistente.registrarRespuesta');
+  async registrarRespuesta({ idConsulta, respuesta, fuentes }) {
+    return this.clienteMySql.ejecutarEnTransaccion(async (transaccion) => {
+      const { idInsertado: idRespuesta } = await transaccion.ejecutar(
+        'INSERT INTO respuestas_asistente (idConsulta, respuesta) VALUES (?, ?)',
+        [idConsulta, respuesta],
+      );
+      for (const { idArticulo, similitud } of fuentes) {
+        await transaccion.ejecutar(
+          'INSERT INTO fuentes_respuesta (idRespuesta, idArticulo, similitud) VALUES (?, ?, ?)',
+          [idRespuesta, idArticulo, similitud],
+        );
+      }
+      await transaccion.ejecutar("UPDATE consultas_asistente SET estado = 'Respondida' WHERE id = ?", [idConsulta]);
+      return { id: Number(idRespuesta) };
+    });
   }
 
   async actualizarEstado(idConsulta, nuevoEstado) {
-    throw new ErrorNoImplementado('RepositorioConsultasAsistente.actualizarEstado');
+    await this.clienteMySql.ejecutar('UPDATE consultas_asistente SET estado = ? WHERE id = ?', [nuevoEstado, idConsulta]);
   }
 
   async listarPorIncidente(idIncidente) {

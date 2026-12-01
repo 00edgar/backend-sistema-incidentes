@@ -96,7 +96,7 @@ export const esquemaSolicitarIndexacion = {
 
 export const esquemaSolicitarAsistencia = {
   params: reglaId('idIncidente'),
-  body: (datos) => validar(datos, { pregunta: texto() }),
+  body: (datos) => validar(datos, { pregunta: texto({ maximo: 2000 }) }),
 };
 
 export const esquemaCalificarRespuestaAsistente = {
