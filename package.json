@@ -10,6 +10,7 @@
   "scripts": {
     "iniciar": "node src/servidor.js",
     "desarrollo": "node --watch src/servidor.js",
+    "test": "node --test --test-concurrency=1",
     "probar": "node --test --test-concurrency=1",
     "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
     "infraestructura:iniciar": "bash scripts/infraestructuraLocal/iniciarServiciosLocales.sh",

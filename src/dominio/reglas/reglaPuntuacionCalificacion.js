@@ -6,11 +6,14 @@
  * TODO: Implementar validarPuntuacion y lanzar ErrorDeValidacion si no cumple.
  */
 
-import { ErrorNoImplementado } from '../errores/errorNoImplementado.js';
+import { ErrorDeValidacion } from '../errores/errorDeValidacion.js';
 
 export const PUNTUACION_MINIMA = 1;
 export const PUNTUACION_MAXIMA = 5;
 
 export function validarPuntuacion(puntuacion) {
-  throw new ErrorNoImplementado('validarPuntuacion');
+  if (!Number.isInteger(puntuacion) || puntuacion < PUNTUACION_MINIMA || puntuacion > PUNTUACION_MAXIMA) {
+    throw new ErrorDeValidacion('puntuacion debe ser un numero entero entre 1 y 5.');
+  }
+  return puntuacion;
 }
