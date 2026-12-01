@@ -21,6 +21,7 @@
     "articulos:cargar": "node src/commands/ejecutarScriptSql.js src/database/seeds/datosArticulosConocimiento.sql",
     "articulos:verificar": "node src/commands/ejecutarScriptSql.js src/database/verificacion/verificarArticulosConocimiento.sql",
     "sembrar": "node src/commands/cargarDatosIniciales.js",
+    "datos:verificar": "node src/commands/ejecutarScriptSql.js src/database/verificacion/verificarIntegridadDatos.sql",
     "infraestructura:instalar": "bash src/commands/infraestructuraLocal/instalarQdrant.sh && bash src/commands/infraestructuraLocal/instalarN8n.sh",
     "infraestructura:iniciar": "bash src/commands/infraestructuraLocal/iniciarServiciosLocales.sh",
     "infraestructura:detener": "bash src/commands/infraestructuraLocal/detenerServiciosLocales.sh",
