@@ -1,128 +1,81 @@
-# Mapa de archivos del backend por responsable
+# Mapa de archivos por responsable
 
-Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoImplementado` son los que hay que programar.
+Los metodos que lanzan `ErrorNoImplementado` son los que hay que programar. En un archivo compartido, la columna Parte indica lo que corresponde a cada responsable.
 
 ## Dev1
 
-| Archivo | Historia ClickUp | RF |
-|---|---|---|
-| `scripts/infraestructuraLocal/` | 1.2 | Transversal |
-| `docs/instalacionLocal.md` | 1.2.3 | Transversal |
-| `docs/arquitectura.md` | 1.3.1 | Transversal |
-| `docs/convenciones.md` | 1.3.1 | Transversal |
-| `docs/decisionesTecnicas.md` | 1.3.1 | Transversal |
-| `docs/diagramas/` | 3.10.1 | Transversal |
-| `src/adaptadores/entrada/http/controladores/controladorIndexacion.js` | 2.1.3 | RF03 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaSolicitarIndexacion.js` | 2.1.3 | RF03 |
-| `src/adaptadores/entrada/http/rutas/rutasIndexacion.js` | 2.1.3 | RF03 |
-| `src/adaptadores/salida/orquestadorN8n/clienteN8nIndexacion.js` | 2.1.3 | RF03 |
-| `src/aplicacion/casosDeUso/articulos/casoDeUsoSolicitarIndexacionArticulos.js` | 2.1.3 | RF03 |
-| `src/aplicacion/puertos/salida/puertoIndexadorArticulos.js` | 2.1.3 | RF03 |
-| `src/dominio/constantes/modosIndexacion.js` | 2.1.3 | RF03 |
+| Archivo | Parte | Historia ClickUp | RF |
+|---|---|---|---|
+| `src/commands/infraestructuraLocal/` | Todo | 1.2 | Transversal |
+| `src/commands/mysqlLocal/` | Todo | 1.2 | Transversal |
+| `src/commands/ejecutarScriptSql.js` | Todo | 1.4.2 | RF02 |
+| `src/commands/n8n/flujos/flujoIndexacionArticulos.json` | Todo | 2.1 | RF03 |
+| `src/commands/n8n/flujos/flujoBusquedaSemantica.json` | Todo | 2.2 | RF04 |
+| `src/commands/busquedaSemantica/` | Todo | 2.2 | RF04 |
+| `src/commands/proveedorModelo/` y `src/commands/proveedorModeloLocal/` | Todo | 2.2 | RF04 |
+| `src/database/seeds/datosArticulosConocimiento.sql` | Todo | 1.4.1 y 1.4.2 | RF02 |
+| `src/database/verificacion/verificarArticulosConocimiento.sql` | Todo | 1.4.2 | RF02 |
+| `src/services/clienteN8nIndexacion.js` | Todo | 2.1.3 | RF03 |
+| `src/services/servicioArticulos.js` | `solicitarIndexacion` | 2.1.3 | RF03 |
+| `src/factories/fabricaRutasArticulos.js` | `POST /articulos/indexacion` | 2.1.3 | RF03 |
+| `src/utils/esquemas.js` | `esquemaSolicitarIndexacion` | 2.1.3 | RF03 |
+| `src/models/constantes.js` | Modos de indexacion | 2.1.3 | RF03 |
+| `docs/baseDatos/diagramas/` y `tests/database/pruebasDiagramaEntidadRelacion.test.js` | Todo | 3.10.1 | Transversal |
+| `docs/` | Arquitectura, convenciones, decisiones y diagramas | 1.3.1 y 3.10.1 | Transversal |
 
 ## Dev2
 
-| Archivo | Historia ClickUp | RF |
-|---|---|---|
-| `src/configuracion/clienteMySql.js` | 1.8.2 | Transversal |
-| `src/adaptadores/salida/persistencia/mysql/traductorErroresMySql.js` | 1.8.2 | Transversal |
-| `src/adaptadores/entrada/http/controladores/controladorCalificaciones.js` | 2.6.2 | RF08 |
-| `src/adaptadores/entrada/http/controladores/controladorHistorialAsistencias.js` | 2.6.1 | RF08 |
-| `src/adaptadores/entrada/http/controladores/controladorIndicadores.js` | 2.5.1 | RF06, RF07 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaCalificarRespuestaAsistente.js` | 2.6.2 | RF08 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaFiltrosIndicadores.js` | 2.5.1 | RF06, RF07 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaIdIncidenteParaHistorial.js` | 2.6.1 | RF08 |
-| `src/adaptadores/entrada/http/rutas/rutasCalificaciones.js` | 2.6.2 | RF08 |
-| `src/adaptadores/entrada/http/rutas/rutasHistorialAsistencias.js` | 2.6.1 | RF08 |
-| `src/adaptadores/entrada/http/rutas/rutasIndicadores.js` | 2.5.1 | RF06, RF07 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioCalificacionesMySql.js` | 2.6.2 | RF08 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioIndicadoresMySql.js` | 2.4 / 2.5 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/asistenteInteligente/casoDeUsoCalificarRespuestaAsistente.js` | 2.6.2 | RF08 |
-| `src/aplicacion/casosDeUso/asistenteInteligente/casoDeUsoObtenerHistorialAsistencias.js` | 2.6.1 | RF08 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerCategoriaMasRecurrente.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerDistribucionPorCategoria.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerDistribucionPorPrioridad.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTasaResolucion.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTendenciaTemporal.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTiempoPromedioResolucion.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTotalPorPeriodo.js` | 2.5.1 | RF06, RF07 |
-| `src/aplicacion/puertos/salida/puertoRepositorioCalificaciones.js` | 2.6.2 | RF08 |
-| `src/aplicacion/puertos/salida/puertoRepositorioIndicadores.js` | 2.4 / 2.5 | RF06, RF07 |
-| `src/dominio/constantes/estadosIncidente.js` | 1.5.2 | RF01 |
-| `src/dominio/constantes/prioridadesIncidente.js` | 1.5.2 | RF01 |
-| `src/dominio/entidades/articuloConocimiento.js` | 1.5.2 | RF02 |
-| `src/dominio/entidades/calificacion.js` | 1.5.2 | RF08 |
-| `src/dominio/entidades/categoria.js` | 1.5.2 | RF01 |
-| `src/dominio/entidades/consultaAsistente.js` | 1.5.2 | RF05, RF08 |
-| `src/dominio/entidades/fuenteRespuesta.js` | 1.5.2 | RF05, RF08 |
-| `src/dominio/entidades/incidente.js` | 1.5.2 | RF01 |
-| `src/dominio/entidades/respuestaAsistente.js` | 1.5.2 | RF05, RF08 |
-| `src/dominio/entidades/usuario.js` | 1.5.2 | RF01 |
-| `src/dominio/reglas/reglaPuntuacionCalificacion.js` | 2.6.2 | RF08 |
+| Archivo | Parte | Historia ClickUp | RF |
+|---|---|---|---|
+| `src/database/clienteMySql.js` y `src/database/configuracionConexion.js` | Todo | 1.8.2 | Transversal |
+| `src/database/traductorErroresMySql.js` | Todo | 1.8.2 | Transversal |
+| `src/database/migraciones/` | `001` a `004` | 1.5.2 y 1.6.1 | RF01 a RF08 |
+| `src/database/ejecutorMigraciones.js` y `src/commands/migrar.js` | Todo | 1.6.1 | RF01 a RF08 |
+| `src/database/analitica/consultasIndicadores.sql` | Todo | 2.4 | RF06 |
+| `src/database/seeds/datosCatalogos.sql` | Todo | 1.7.1 | RF01, RF06 |
+| `src/database/seeds/datosIncidentesHistoricos.sql` | Todo | 1.7.2 | RF01, RF06 |
+| `src/commands/cargarDatosIniciales.js` | Todo | 1.7.2 | RF01, RF06 |
+| `src/database/verificacion/verificarIndicadoresContraDatos.sql` | Todo | 2.4.3 | RF06 |
+| `src/database/verificacion/verificarIntegridadDatos.sql` | Todo | 1.6.2 | RF01 a RF08 |
+| `src/repositories/repositorioIndicadores.js` | Todo | 2.4 y 2.5 | RF06, RF07 |
+| `src/repositories/repositorioCalificaciones.js` | Todo | 2.6.2 | RF08 |
+| `src/repositories/repositorioConsultasAsistente.js` | `listarPorIncidente` | 2.6.1 | RF08 |
+| `src/services/servicioIndicadores.js` | Todo | 2.5.1 | RF06, RF07 |
+| `src/services/servicioAsistente.js` | `obtenerHistorial` y `calificarRespuesta` | 2.6.1 y 2.6.2 | RF08 |
+| `src/factories/fabricaRutasIndicadores.js` | Todo | 2.5.1 | RF06, RF07 |
+| `src/factories/fabricaRutasAsistente.js` | Historial y calificaciones | 2.6.1 y 2.6.2 | RF08 |
+| `src/utils/esquemas.js` | `esquemaFiltrosIndicadores`, `esquemaCalificarRespuestaAsistente` | 2.5.1 y 2.6.2 | RF06 a RF08 |
+| `src/models/constantes.js` | Estados, prioridades y puntuacion | 1.5.2 y 2.6.2 | RF01, RF08 |
+| `src/models/reglas.js` | `validarPuntuacion` | 2.6.2 | RF08 |
 
 ## Dev3
 
-| Archivo | Historia ClickUp | RF |
-|---|---|---|
-| `package.json` | 1.8.2 | Transversal |
-| `pruebas/pruebaSaludServidor.test.js` | 1.8.2 | Transversal |
-| `pruebas/pruebasReglasDeDominio.test.js` | 1.9.2 / 1.10.2 | RF01, RF02 |
-| `src/adaptadores/entrada/http/controladores/controladorArticulos.js` | 1.10.2 | RF02 |
-| `src/adaptadores/entrada/http/controladores/controladorAsistenteInteligente.js` | 2.7.2 | RF05 |
-| `src/adaptadores/entrada/http/controladores/controladorCatalogos.js` | 1.10.1 | RF01 |
-| `src/adaptadores/entrada/http/controladores/controladorIncidentes.js` | 1.9 | RF01 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaActualizarEstadoIncidente.js` | 1.8.1 | RF01 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaCambiarEstadoArticulo.js` | 1.8.3 | RF02 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaCrearArticulo.js` | 1.8.3 | RF02 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaCrearIncidente.js` | 1.8.1 | RF01 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaEditarArticulo.js` | 1.8.3 | RF02 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaFiltrosArticulos.js` | 1.8.3 | RF02 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaFiltrosIncidentes.js` | 1.8.1 | RF01 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaIdIncidente.js` | 1.8.1 | RF01 |
-| `src/adaptadores/entrada/http/esquemasValidacion/esquemaSolicitarAsistencia.js` | 2.7.1 | RF05 |
-| `src/adaptadores/entrada/http/middlewares/manejadorErrores.js` | 1.8.2 | Transversal |
-| `src/adaptadores/entrada/http/middlewares/validarEsquema.js` | 1.8.2 | Transversal |
-| `src/adaptadores/entrada/http/rutas/rutasArticulos.js` | 1.10.2 | RF02 |
-| `src/adaptadores/entrada/http/rutas/rutasAsistenteInteligente.js` | 2.7.2 | RF05 |
-| `src/adaptadores/entrada/http/rutas/rutasCatalogos.js` | 1.10.1 | RF01 |
-| `src/adaptadores/entrada/http/rutas/rutasIncidentes.js` | 1.9 | RF01 |
-| `src/adaptadores/entrada/http/rutas/rutasSalud.js` | 1.8.2 | Transversal |
-| `src/adaptadores/salida/orquestadorN8n/clienteN8nAsistenteRag.js` | 2.7.2 | RF05 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioArticulosMySql.js` | 1.10.2 | RF02 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioCategoriasMySql.js` | 1.10.1 | RF01 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioConsultasAsistenteMySql.js` | 2.7.3 (escritura) y 2.6.1 (historial, Dev2) | RF05, RF08 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioIncidentesMySql.js` | 1.9 | RF01 |
-| `src/adaptadores/salida/persistencia/mysql/repositorioUsuariosMySql.js` | 1.10.1 | RF01 |
-| `src/aplicacion.js` | 1.8.2 | Transversal |
-| `src/aplicacion/casosDeUso/articulos/casoDeUsoCambiarEstadoArticulo.js` | 1.10.2 | RF02, RF03 |
-| `src/aplicacion/casosDeUso/articulos/casoDeUsoCrearArticulo.js` | 1.10.2 | RF02 |
-| `src/aplicacion/casosDeUso/articulos/casoDeUsoEditarArticulo.js` | 1.10.2 | RF02 |
-| `src/aplicacion/casosDeUso/articulos/casoDeUsoListarArticulos.js` | 1.10.2 | RF02 |
-| `src/aplicacion/casosDeUso/asistenteInteligente/casoDeUsoSolicitarAsistencia.js` | 2.7.1 / 2.7.2 / 2.7.3 | RF05, RF08 |
-| `src/aplicacion/casosDeUso/catalogos/casoDeUsoListarCategorias.js` | 1.10.1 | RF01 |
-| `src/aplicacion/casosDeUso/catalogos/casoDeUsoListarUsuarios.js` | 1.10.1 | RF01 |
-| `src/aplicacion/casosDeUso/incidentes/casoDeUsoActualizarEstadoIncidente.js` | 1.9.2 | RF01 |
-| `src/aplicacion/casosDeUso/incidentes/casoDeUsoListarIncidentes.js` | 1.9.1 | RF01 |
-| `src/aplicacion/casosDeUso/incidentes/casoDeUsoObtenerIncidentePorId.js` | 1.9.1 | RF01 |
-| `src/aplicacion/casosDeUso/incidentes/casoDeUsoRegistrarIncidente.js` | 1.9.1 | RF01 |
-| `src/aplicacion/puertos/salida/puertoAsistenteRag.js` | 2.7.2 | RF05 |
-| `src/aplicacion/puertos/salida/puertoRepositorioArticulos.js` | 1.10.2 | RF02 |
-| `src/aplicacion/puertos/salida/puertoRepositorioCategorias.js` | 1.10.1 | RF01 |
-| `src/aplicacion/puertos/salida/puertoRepositorioConsultasAsistente.js` | 2.7.3 (escritura) y 2.6.1 (historial, Dev2) | RF05, RF08 |
-| `src/aplicacion/puertos/salida/puertoRepositorioIncidentes.js` | 1.9 | RF01 |
-| `src/aplicacion/puertos/salida/puertoRepositorioUsuarios.js` | 1.10.1 | RF01 |
-| `src/configuracion/clienteMySql.js` | 1.8.2 | Transversal |
-| `src/configuracion/contenedorDependencias.js` | 1.8.2 | Transversal |
-| `src/configuracion/variablesEntorno.js` | 1.8.2 | Transversal |
-| `src/dominio/constantes/estadosArticulo.js` | 1.10.2 | RF02 |
-| `src/dominio/constantes/estadosConsultaAsistente.js` | 2.7.2 | RF05, RF08 |
-| `src/dominio/errores/errorDeDominio.js` | 1.8.2 | Transversal |
-| `src/dominio/errores/errorDeValidacion.js` | 1.8.2 | Transversal |
-| `src/dominio/errores/errorNoEncontrado.js` | 1.8.2 | Transversal |
-| `src/dominio/errores/errorNoImplementado.js` | 1.8.2 | Transversal |
-| `src/dominio/errores/errorReglaDeNegocio.js` | 1.8.2 | Transversal |
-| `src/dominio/errores/errorServicioExterno.js` | 1.8.2 | Transversal |
-| `src/dominio/reglas/reglaArticuloElegibleComoFuente.js` | 1.10.2 | RF02 |
-| `src/dominio/reglas/reglasTransicionEstadoIncidente.js` | 1.9.2 | RF01 |
-| `src/servidor.js` | 1.8.2 | Transversal |
-
+| Archivo | Parte | Historia ClickUp | RF |
+|---|---|---|---|
+| `package.json` | Todo | 1.8.2 | Transversal |
+| `src/index.js` | Todo | 1.8.2 | Transversal |
+| `src/config/variablesEntorno.js` | Todo | 1.8.2 | Transversal |
+| `src/factories/fabricaAplicacion.js`, `fabricaRepositorios.js`, `fabricaServicios.js` y `fabricaServidor.js` | Todo | 1.8.2 | Transversal |
+| `src/models/errores.js` | Todo | 1.8.2 | Transversal |
+| `src/utils/validador.js` y `src/utils/manejadorErrores.js` | Todo | 1.8.2 | Transversal |
+| `src/factories/fabricaRutasSalud.js` | Todo | 1.8.2 | Transversal |
+| `src/factories/fabricaRutasIncidentes.js` | Todo | 1.9 | RF01 |
+| `src/factories/fabricaRutasCatalogos.js` | Todo | 1.10.1 | RF01 |
+| `src/factories/fabricaRutasArticulos.js` | Listar, crear, editar y cambiar estado | 1.10.2 | RF02 |
+| `src/factories/fabricaRutasAsistente.js` | Solicitar asistencia | 2.7.2 | RF05 |
+| `src/utils/esquemas.js` | Esquemas de incidentes, articulos y asistencia | 1.8.1, 1.8.3 y 2.7.1 | RF01, RF02, RF05 |
+| `src/services/servicioIncidentes.js` | Todo | 1.9 | RF01 |
+| `src/services/servicioCatalogos.js` | Todo | 1.10.1 | RF01 |
+| `src/services/servicioArticulos.js` | `listar`, `crear`, `editar`, `cambiarEstado` | 1.10.2 | RF02, RF03 |
+| `src/services/servicioAsistente.js` | `solicitarAsistencia` | 2.7.1, 2.7.2 y 2.7.3 | RF05, RF08 |
+| `src/services/clienteN8nAsistenteRag.js` | Todo | 2.7.2 | RF05 |
+| `src/commands/n8n/flujos/flujoAsistenciaRag.json` | Todo | 2.7.2 | RF04, RF05 |
+| `src/repositories/repositorioIncidentes.js` | `crear`, `listar`, `actualizarEstado` | 1.9 | RF01 |
+| `src/repositories/repositorioUsuarios.js` | Todo | 1.10.1 | RF01 |
+| `src/repositories/repositorioCategorias.js` | Todo | 1.10.1 | RF01 |
+| `src/repositories/repositorioArticulos.js` | Todo | 1.10.2 | RF02 |
+| `src/repositories/repositorioConsultasAsistente.js` | `crearPendiente`, `registrarRespuesta`, `actualizarEstado` | 2.7.3 | RF05, RF08 |
+| `src/models/constantes.js` | Estados de articulo y de consulta | 1.10.2 y 2.7.2 | RF02, RF05 |
+| `src/models/reglas.js` | `esTransicionPermitida`, `esArticuloElegibleComoFuente` | 1.9.2 y 1.10.2 | RF01, RF02 |
+| `tests/factories/pruebaSaludServidor.test.js` | Todo | 1.8.2 | Transversal |
+| `tests/models/pruebasReglasDeNegocio.test.js` | Transiciones y articulos elegibles | 1.9.2 y 1.10.2 | RF01, RF02 |
