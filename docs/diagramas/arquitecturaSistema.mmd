@@ -1,0 +1,17 @@
+flowchart LR
+  tecnico["Tecnico (navegador)"] --> frontend["Frontend HTML, CSS y JS<br/>puerto 5500"]
+  frontend -->|"HTTP /api"| backend["Backend Node.js y Express<br/>puerto 3000"]
+  backend -->|"mysql2"| mysql[("MySQL 8<br/>puerto 3306")]
+  backend -->|"webhooks con token"| n8n
+  subgraph n8n["n8n - puerto 5678"]
+    indexacion["Flujo de indexacion"]
+    busqueda["Flujo de busqueda semantica"]
+    asistencia["Flujo de asistencia RAG"]
+    asistencia --> busqueda
+  end
+  indexacion -->|"lee articulos"| mysql
+  indexacion -->|"guarda vectores"| qdrant[("Qdrant<br/>puerto 6333")]
+  busqueda -->|"consulta vectores"| qdrant
+  indexacion -->|"embeddings"| modelos["Proveedor de modelos<br/>embeddings y generacion"]
+  busqueda -->|"embeddings"| modelos
+  asistencia -->|"generacion"| modelos
