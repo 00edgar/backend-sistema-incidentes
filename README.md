@@ -30,5 +30,5 @@ docs/           datosArticulosConocimiento.md, diagramaEntidadRelacion.md, insta
 - MySQL no puede revertir sentencias DDL dentro de una transaccion, por eso cada migracion usa `CREATE TABLE IF NOT EXISTS` y se puede repetir sin riesgo si fallo a la mitad. Solo se registra como aplicada cuando termina bien.
 - Un bloqueo de MySQL (`GET_LOCK`) evita que dos ejecuciones corran a la vez.
 
-Datos iniciales: 25 articulos listos. Catalogos (5 categorias y 10 usuarios) e incidentes historicos (150) pendientes en las historias 1.7.1 y 1.7.2.
-Cada archivo indica su responsable y su historia de ClickUp. Normas en `docs/convencionesNombres.md` y `docs/flujoGit.md`.
+Datos iniciales: 5 categorias, 10 usuarios, incidentes historicos y 25 articulos tecnicos (sinteticos).
+Cada archivo indica su responsable y su historia de ClickUp. Normas en `docs/convenciones.md`.
