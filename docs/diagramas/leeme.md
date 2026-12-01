@@ -1,4 +1,11 @@
 # Diagramas
 
-- Diagrama entidad-relacion: `diagramaEntidadRelacion` (Dev2 lo crea en la historia 1.5.1; version final Dev1 en 3.10.1).
-- Diagrama de arquitectura: ver `docs/arquitectura.md` y exportar la version final como imagen (Dev1, 3.10.1).
+Versiones finales. Cada diagrama tiene fuente `.mmd` (Mermaid) y exportaciones `.svg` y `.png`.
+
+| Diagrama | Archivos |
+|---|---|
+| Arquitectura del sistema (servicios, puertos y flujos) | `arquitecturaSistema` |
+| Arquitectura hexagonal del backend (capas, puertos y adaptadores) | `arquitecturaHexagonal` |
+| Entidad-relacion (8 tablas de MySQL) | repositorio `base-datos-sistema-incidentes`, `docs/diagramas/diagramaEntidadRelacion` |
+
+Explicacion de capas y reglas de dependencia: `docs/arquitectura.md`.
