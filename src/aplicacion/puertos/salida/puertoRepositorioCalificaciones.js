@@ -7,6 +7,11 @@
 import { ErrorNoImplementado } from '../../../dominio/errores/errorNoImplementado.js';
 
 export class PuertoRepositorioCalificaciones {
+  /** Indica si existe una respuesta para calificar. */
+  async respuestaExiste(idRespuestaAsistente) {
+    throw new ErrorNoImplementado('PuertoRepositorioCalificaciones.respuestaExiste');
+  }
+
   /** Guarda la calificacion de una respuesta. */
   async crear(datosCalificacion) {
     throw new ErrorNoImplementado('PuertoRepositorioCalificaciones.crear');

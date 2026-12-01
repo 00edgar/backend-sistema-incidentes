@@ -10,7 +10,12 @@ import { PUNTUACION_MINIMA, PUNTUACION_MAXIMA } from '../../../../dominio/reglas
 export const esquemaCalificarRespuestaAsistente = {
   params: z.object({ idRespuestaAsistente: z.coerce.number().int().positive() }),
   body: z.object({
-    puntuacion: z.coerce.number().int().min(PUNTUACION_MINIMA).max(PUNTUACION_MAXIMA),
-    comentario: z.string().trim().max(1000).optional(),
+    puntuacion: z.number({
+      invalid_type_error: 'puntuacion debe ser un numero entero entre 1 y 5.',
+      required_error: 'puntuacion es obligatoria y debe ser un numero entero entre 1 y 5.',
+    }).int('puntuacion debe ser un numero entero entre 1 y 5.')
+      .min(PUNTUACION_MINIMA, 'puntuacion debe estar entre 1 y 5.')
+      .max(PUNTUACION_MAXIMA, 'puntuacion debe estar entre 1 y 5.'),
+    comentario: z.string().trim().max(500, 'comentario no puede superar 500 caracteres.').optional(),
   }),
 };
