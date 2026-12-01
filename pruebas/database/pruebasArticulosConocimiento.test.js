@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import os from 'node:os';
 import path from 'node:path';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { after, before, describe, test } from 'node:test';
 import { ejecutarArchivoSql } from '../../src/commands/ejecutarScriptSql.js';
 import { raizRepositorio } from '../../src/database/configuracionConexion.js';
@@ -56,4 +58,12 @@ describe('articulos de conocimiento en MySQL real', () => {
     );
     assert.equal(Number(cortos), 0);
   });
+});
+
+test('un archivo SQL vacio no ejecuta consultas ni produce verificaciones', async () => {
+  const carpeta = await mkdtemp(path.join(os.tmpdir(), 'sql-vacio-'));
+  const rutaArchivo = path.join(carpeta, 'vacio.sql');
+  await writeFile(rutaArchivo, '\n');
+  assert.deepEqual(await ejecutarArchivoSql({ conexion: null, rutaArchivo }), { verificaciones: [] });
+  await rm(carpeta, { recursive: true, force: true });
 });

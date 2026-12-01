@@ -5,6 +5,7 @@ import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexio
 
 export async function ejecutarArchivoSql({ conexion, rutaArchivo }) {
   const contenidoSql = await readFile(rutaArchivo, 'utf8');
+  if (contenidoSql.trim() === '') return { verificaciones: [] };
   const [resultados] = await conexion.query(contenidoSql);
   const conjuntosDeResultados = Array.isArray(resultados) && Array.isArray(resultados[0]) ? resultados : [resultados];
   const verificaciones = conjuntosDeResultados
