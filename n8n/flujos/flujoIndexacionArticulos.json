@@ -80,10 +80,10 @@
           "name": "MySQL incidentes"
         }
       },
-      "onError": "continueErrorOutput",
+      "onError": "continueRegularOutput",
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT id, titulo, problema, sintomas, causa, solucion, fecha, estado, verificado FROM articulos_conocimiento WHERE ? = 'indexarTodos' OR FIND_IN_SET(id, ?) > 0 ORDER BY id",
+        "query": "SELECT id, titulo, problema, sintomas, causa, solucion, fecha, estado, verificado FROM articulos_conocimiento WHERE $1 = 'indexarTodos' OR FIND_IN_SET(id, $2) > 0 ORDER BY id",
         "options": {
           "queryReplacement": "={{ [$json.modo, $json.idsTexto] }}"
         }
@@ -100,9 +100,43 @@
         100
       ],
       "parameters": {
-        "jsCode": "const parametros = $('Validar solicitud').first().json;\nconst filas = $input.all().map((elemento) => elemento.json).filter((fila) => fila.id !== undefined);\n\nfunction esElegible(fila) {\n  return fila.estado === 'Activo' && Number(fila.verificado) === 1;\n}\n\nfunction categoriaDelTitulo(titulo) {\n  return String(titulo).match(/^\\[([^\\]]+)\\]/)?.[1] ?? null;\n}\n\nfunction textoParaEmbedding(fila) {\n  return [fila.titulo, fila.problema, fila.sintomas, fila.causa, fila.solucion].join('\\n');\n}\n\nfunction fechaIso(valor) {\n  const texto = typeof valor === 'string' && !/(Z|[+-]\\d{2}:?\\d{2})$/.test(valor) ? valor.replace(' ', 'T') + 'Z' : valor;\n  const fecha = new Date(texto);\n  return Number.isNaN(fecha.getTime()) ? null : fecha.toISOString();\n}\n\nlet elegibles = [];\nlet idsADarDeBaja = [];\n\nif (parametros.modo === 'eliminarDelIndice') {\n  idsADarDeBaja = parametros.idsArticulos;\n} else {\n  elegibles = filas.filter(esElegible).map((fila) => ({\n    id: fila.id,\n    texto: textoParaEmbedding(fila),\n    payload: {\n      idArticulo: fila.id,\n      titulo: fila.titulo,\n      categoria: categoriaDelTitulo(fila.titulo),\n      problema: fila.problema,\n      solucion: fila.solucion,\n      fecha: fechaIso(fila.fecha),\n    },\n  }));\n  const idsEncontrados = new Set(filas.map((fila) => fila.id));\n  const idsInexistentes = parametros.modo === 'indexarSeleccionados'\n    ? parametros.idsArticulos.filter((id) => !idsEncontrados.has(id))\n    : [];\n  idsADarDeBaja = [...filas.filter((fila) => !esElegible(fila)).map((fila) => fila.id), ...idsInexistentes];\n}\n\nconst idsAConsultar = [...elegibles.map((articulo) => articulo.id), ...idsADarDeBaja];\nreturn [{ json: { elegibles, idsADarDeBaja, idsAConsultar } }];"
+        "jsCode": "const parametros = $('Validar solicitud').first().json;\nconst huboFallaDeBaseDeDatos = $input.all().some((elemento) => elemento.json.error !== undefined);\nif (huboFallaDeBaseDeDatos) {\n  return [{ json: { fallaBaseDatos: true } }];\n}\nconst filas = $input.all().map((elemento) => elemento.json).filter((fila) => fila.id !== undefined);\n\nfunction esElegible(fila) {\n  return fila.estado === 'Activo' && Number(fila.verificado) === 1;\n}\n\nfunction categoriaDelTitulo(titulo) {\n  return String(titulo).match(/^\\[([^\\]]+)\\]/)?.[1] ?? null;\n}\n\nfunction textoParaEmbedding(fila) {\n  return [fila.titulo, fila.problema, fila.sintomas, fila.causa, fila.solucion].join('\\n');\n}\n\nfunction fechaIso(valor) {\n  const texto = typeof valor === 'string' && !/(Z|[+-]\\d{2}:?\\d{2})$/.test(valor) ? valor.replace(' ', 'T') + 'Z' : valor;\n  const fecha = new Date(texto);\n  return Number.isNaN(fecha.getTime()) ? null : fecha.toISOString();\n}\n\nlet elegibles = [];\nlet idsADarDeBaja = [];\n\nif (parametros.modo === 'eliminarDelIndice') {\n  idsADarDeBaja = parametros.idsArticulos;\n} else {\n  elegibles = filas.filter(esElegible).map((fila) => ({\n    id: fila.id,\n    texto: textoParaEmbedding(fila),\n    payload: {\n      idArticulo: fila.id,\n      titulo: fila.titulo,\n      categoria: categoriaDelTitulo(fila.titulo),\n      problema: fila.problema,\n      solucion: fila.solucion,\n      fecha: fechaIso(fila.fecha),\n    },\n  }));\n  const idsEncontrados = new Set(filas.map((fila) => fila.id));\n  const idsInexistentes = parametros.modo === 'indexarSeleccionados'\n    ? parametros.idsArticulos.filter((id) => !idsEncontrados.has(id))\n    : [];\n  idsADarDeBaja = [...filas.filter((fila) => !esElegible(fila)).map((fila) => fila.id), ...idsInexistentes];\n}\n\nconst idsAConsultar = [...elegibles.map((articulo) => articulo.id), ...idsADarDeBaja];\nreturn [{ json: { elegibles, idsADarDeBaja, idsAConsultar, fallaBaseDatos: false } }];"
       },
       "id": "nodoIndexacion05"
+    },
+    {
+      "name": "Consulta de MySQL correcta",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condicionConsultaCorrecta",
+              "leftValue": "={{ $json.fallaBaseDatos }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "nodoIndexacion20"
     },
     {
       "name": "Consultar puntos existentes",
@@ -446,13 +480,6 @@
             "type": "main",
             "index": 0
           }
-        ],
-        [
-          {
-            "node": "Error de MySQL",
-            "type": "main",
-            "index": 0
-          }
         ]
       ]
     },
@@ -460,7 +487,7 @@
       "main": [
         [
           {
-            "node": "Consultar puntos existentes",
+            "node": "Consulta de MySQL correcta",
             "type": "main",
             "index": 0
           }
@@ -667,6 +694,24 @@
         [
           {
             "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta de MySQL correcta": {
+      "main": [
+        [
+          {
+            "node": "Consultar puntos existentes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error de MySQL",
             "type": "main",
             "index": 0
           }

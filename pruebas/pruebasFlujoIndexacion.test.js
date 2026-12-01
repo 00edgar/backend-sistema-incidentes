@@ -75,7 +75,6 @@ test('todos los nodos tienen identificador unico', () => {
 
 test('los nodos que llaman a servicios externos tienen salida de error conectada', () => {
   const nodosConSalidaDeError = [
-    'Consultar articulos',
     'Consultar puntos existentes',
     'Generar embeddings de articulos',
     'Asegurar coleccion',
@@ -100,11 +99,18 @@ test('la consulta a MySQL es parametrizada y solo referencia la credencial por n
   const consulta = buscarNodo('Consultar articulos');
   assert.equal(consulta.type, 'n8n-nodes-base.mySql');
   assert.match(consulta.parameters.query, /FROM articulos_conocimiento/);
-  assert.equal((consulta.parameters.query.match(/\?/g) ?? []).length, 2);
+  assert.deepEqual(consulta.parameters.query.match(/\$\d/g), ['$1', '$2']);
   assert.doesNotMatch(consulta.parameters.query, /\{\{/);
   assert.deepEqual(consulta.credentials, { mySql: { id: 'mysqlIncidentes', name: 'MySQL incidentes' } });
   assert.equal(consulta.alwaysOutputData, true);
-  assert.equal(consulta.onError, 'continueErrorOutput');
+  assert.equal(consulta.onError, 'continueRegularOutput');
+});
+
+test('una falla de MySQL se detecta tras la consulta y responde por la rama de error', () => {
+  assert.match(buscarNodo('Clasificar articulos').parameters.jsCode, /fallaBaseDatos: true/);
+  const destinos = flujo.connections['Consulta de MySQL correcta'].main;
+  assert.equal(destinos[0][0].node, 'Consultar puntos existentes');
+  assert.equal(destinos[1][0].node, 'Error de MySQL');
 });
 
 test('las llamadas a embeddings y Qdrant usan variables de entorno y la distancia coseno', () => {
@@ -208,7 +214,12 @@ test('Clasificar articulos tolera la lista vacia y en eliminarDelIndice solo da 
     entrada: { filas: [] },
     nodosPrevios: { 'Validar solicitud': { modo: 'indexarTodos', idsArticulos: [] } },
   })[0].json;
-  assert.deepEqual(sinFilas, { elegibles: [], idsADarDeBaja: [], idsAConsultar: [] });
+  assert.deepEqual(sinFilas, { elegibles: [], idsADarDeBaja: [], idsAConsultar: [], fallaBaseDatos: false });
+  const conFalla = ejecutarNodoCodigo('Clasificar articulos', {
+    entrada: { filas: [{ error: 'fallo' }] },
+    nodosPrevios: { 'Validar solicitud': { modo: 'indexarTodos', idsArticulos: [] } },
+  })[0].json;
+  assert.deepEqual(conFalla, { fallaBaseDatos: true });
   const eliminar = ejecutarNodoCodigo('Clasificar articulos', {
     entrada: { filas: [articulo(1)] },
     nodosPrevios: { 'Validar solicitud': { modo: 'eliminarDelIndice', idsArticulos: [1, 2] } },
