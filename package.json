@@ -1,33 +1,41 @@
 {
   "name": "backend-sistema-incidentes",
   "version": "0.1.0",
-  "description": "API REST (Node.js + Express) con arquitectura hexagonal para el sistema inteligente de analisis de incidentes",
+  "description": "API REST (Node.js + Express) del sistema de analisis de incidentes con base de datos MySQL",
   "type": "module",
   "private": true,
   "engines": {
     "node": ">=22.22.0"
   },
   "scripts": {
-    "iniciar": "node src/servidor.js",
-    "desarrollo": "node --watch src/servidor.js",
+    "iniciar": "node src/index.js",
+    "desarrollo": "node --watch src/index.js",
     "test": "node --test --test-concurrency=1",
     "probar": "node --test --test-concurrency=1",
-    "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
-    "infraestructura:iniciar": "bash scripts/infraestructuraLocal/iniciarServiciosLocales.sh",
-    "infraestructura:detener": "bash scripts/infraestructuraLocal/detenerServiciosLocales.sh",
-    "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js",
-    "infraestructura:importarFlujos": "bash scripts/infraestructuraLocal/importarFlujosN8n.sh",
-    "infraestructura:importarCredenciales": "bash scripts/infraestructuraLocal/importarCredencialesN8n.sh",
-    "proveedorModeloLocal:iniciar": "node scripts/proveedorModeloLocal/servidorEmbeddingsLocal.js",
-    "proveedorModelo:probarEmbedding": "node scripts/proveedorModelo/probarEmbedding.js",
-    "busquedaSemantica:indexarPrueba": "node scripts/busquedaSemantica/indexarColeccionDePrueba.js --coleccion pruebasBusquedaSemantica",
-    "busquedaSemantica:calibrar": "node scripts/busquedaSemantica/calibrarUmbralSimilitud.js --coleccion pruebasBusquedaSemantica"
+    "mysql:instalar": "bash src/commands/mysqlLocal/instalarMySql.sh",
+    "mysql:iniciar": "bash src/commands/mysqlLocal/iniciarMySql.sh",
+    "mysql:prepararBaseDatos": "bash src/commands/mysqlLocal/prepararBaseDatos.sh",
+    "mysql:verificar": "node src/commands/mysqlLocal/verificarMySql.js",
+    "migrar": "node src/commands/migrar.js aplicar",
+    "migrar:estado": "node src/commands/migrar.js estado",
+    "articulos:cargar": "node src/commands/ejecutarScriptSql.js src/database/seeds/datosArticulosConocimiento.sql",
+    "articulos:verificar": "node src/commands/ejecutarScriptSql.js src/database/verificacion/verificarArticulosConocimiento.sql",
+    "sembrar": "node src/commands/cargarDatosIniciales.js",
+    "infraestructura:instalar": "bash src/commands/infraestructuraLocal/instalarQdrant.sh && bash src/commands/infraestructuraLocal/instalarN8n.sh",
+    "infraestructura:iniciar": "bash src/commands/infraestructuraLocal/iniciarServiciosLocales.sh",
+    "infraestructura:detener": "bash src/commands/infraestructuraLocal/detenerServiciosLocales.sh",
+    "infraestructura:verificar": "node src/commands/infraestructuraLocal/verificarInfraestructura.js",
+    "infraestructura:importarFlujos": "bash src/commands/infraestructuraLocal/importarFlujosN8n.sh",
+    "infraestructura:importarCredenciales": "bash src/commands/infraestructuraLocal/importarCredencialesN8n.sh",
+    "proveedorModeloLocal:iniciar": "node src/commands/proveedorModeloLocal/servidorEmbeddingsLocal.js",
+    "proveedorModelo:probarEmbedding": "node src/commands/proveedorModelo/probarEmbedding.js",
+    "busquedaSemantica:indexarPrueba": "node src/commands/busquedaSemantica/indexarColeccionDePrueba.js --coleccion pruebasBusquedaSemantica",
+    "busquedaSemantica:calibrar": "node src/commands/busquedaSemantica/calibrarUmbralSimilitud.js --coleccion pruebasBusquedaSemantica"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
-    "mysql2": "^3.11.3",
-    "zod": "^3.23.8"
+    "mysql2": "^3.11.3"
   }
 }
