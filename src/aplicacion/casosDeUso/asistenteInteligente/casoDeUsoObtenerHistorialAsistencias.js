@@ -6,7 +6,7 @@
  * TODO: Implementar ejecutar(entrada). Hoy responde 501 (no implementado).
  */
 
-import { ErrorNoImplementado } from '../../../dominio/errores/errorNoImplementado.js';
+import { ErrorNoEncontrado } from '../../../dominio/errores/errorNoEncontrado.js';
 
 export class CasoDeUsoObtenerHistorialAsistencias {
   constructor({ repositorioIncidentes, repositorioConsultasAsistente }) {
@@ -15,6 +15,11 @@ export class CasoDeUsoObtenerHistorialAsistencias {
   }
 
   async ejecutar(entrada) {
-    throw new ErrorNoImplementado('CasoDeUsoObtenerHistorialAsistencias.ejecutar');
+    const incidente = await this.repositorioIncidentes.obtenerPorId(entrada.idIncidente);
+    if (!incidente) {
+      throw new ErrorNoEncontrado('El incidente solicitado no existe.');
+    }
+
+    return this.repositorioConsultasAsistente.listarPorIncidente(entrada.idIncidente);
   }
 }
