@@ -1,6 +1,6 @@
 # Evidencias de la API (Postman o Swagger)
 
-> Responsable: Dev2 (historia 3.9). Guardar aqui la coleccion exportada y capturas de los endpoints principales.
+Coleccion de Postman con todos los endpoints: [coleccionPostman.json](coleccionPostman.json) (variable `urlBase`, por defecto `http://localhost:3000/api`).
 
 Endpoints del backend:
 | Metodo | Ruta | Descripcion |
@@ -89,3 +89,32 @@ La tendencia diaria responde con `fecha` y `cantidad`; la semanal con `anioSeman
 ```
 
 Una calificacion nueva responde HTTP 201. La puntuacion invalida responde 400; una respuesta inexistente, 404; y una respuesta ya calificada, 409.
+
+## Formato de errores
+
+Todos los errores responden `{ "error": { "codigo", "mensaje", "detalles" } }`.
+
+| Codigo HTTP | `codigo` | Cuando ocurre |
+|---|---|---|
+| 400 | `VALIDACION_FALLIDA` | Datos de entrada invalidos; `detalles` lista cada campo |
+| 404 | `NO_ENCONTRADO` | El incidente, articulo o respuesta no existe |
+| 409 | `REGLA_DE_NEGOCIO` | Transicion de estado no permitida; `detalles` indica las permitidas |
+| 409 | `CONFLICTO_DE_DATOS` | La respuesta ya tiene calificacion |
+| 502 | `SERVICIO_EXTERNO` | El flujo de n8n fallo, no respondio a tiempo o devolvio un formato inesperado |
+| 503 | `BASE_DE_DATOS_NO_DISPONIBLE` | MySQL no responde |
+
+Ejemplo de `PATCH /api/incidentes/1/estado` con `{ "estado": "Cerrado" }` sobre un incidente cerrado (409):
+
+```json
+{ "error": { "codigo": "REGLA_DE_NEGOCIO", "mensaje": "No se puede cambiar un incidente de Cerrado a Cerrado.", "detalles": { "estadoActual": "Cerrado", "transicionesPermitidas": [] } } }
+```
+
+## Incidentes
+
+Estados: `Abierto`, `En progreso`, `Resuelto`, `Cerrado`. Transiciones permitidas: Abierto a En progreso; En progreso a Abierto o Resuelto; Resuelto a En progreso o Cerrado. Cerrado es final. Al pasar a Resuelto se registra `fechaCierre`; al reabrir se borra.
+
+Filtros de `GET /api/incidentes`: `idCategoria`, `prioridad`, `estado`, `fechaDesde`, `fechaHasta` (`YYYY-MM-DD`).
+
+## Asistencia
+
+`POST /api/incidentes/:idIncidente/asistencias` con `{ "pregunta": "..." }` responde 201 con `estado` `Respondida` (incluye `respuesta.solucionSugerida`, `respuesta.pasos` y `fuentes`) o `Sin resultados` (sin respuesta ni fuentes). Solo se aceptan fuentes de articulos activos y verificados y se exigen al menos `LIMITE_MINIMO_FUENTES`.

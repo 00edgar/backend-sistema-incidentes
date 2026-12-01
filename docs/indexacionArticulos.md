@@ -1,6 +1,6 @@
 # Indexacion de articulos en Qdrant (2.1, RF03)
 
-Flujo `n8n/flujos/flujoIndexacionArticulos.json`, webhook `POST /webhook/indexacion-articulos`. Lee los articulos de MySQL, genera sus embeddings y los guarda en Qdrant. Contrato en `docs/contratosN8n.md`.
+Flujo `src/commands/n8n/flujos/flujoIndexacionArticulos.json`, webhook `POST /webhook/indexacion-articulos`. Lee los articulos de MySQL, genera sus embeddings y los guarda en Qdrant. Contrato en `docs/contratosN8n.md`.
 
 ## Pasos del flujo
 1. Valida token (`x-token-secreto`), modo, ids y nombre de coleccion.
