@@ -10,6 +10,8 @@ Archivos agrupados por responsable. Los que contienen `TODO` son los que hay que
 | `verificacion/verificarArticulosConocimiento.sql` | 1.4.2 | RF02 |
 | `scripts/ejecutarScriptSql.js` | 1.4.2 | RF02 |
 | `scripts/mysqlLocal/` | 1.2 | Transversal |
+| `docs/diagramas/` | 3.10.1 | Transversal |
+| `pruebas/pruebasDiagramaEntidadRelacion.test.js` | 3.10.1 | Transversal |
 
 ## Dev2
 
