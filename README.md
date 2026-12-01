@@ -22,9 +22,11 @@ docs/               arquitectura, convenciones, decisiones, contratos n8n y base
 1. `npm ci` y copiar `.env.example` a `.env`.
 2. `npm run mysql:instalar`, `npm run mysql:iniciar`, `npm run mysql:prepararBaseDatos` y `npm run migrar` (ver `docs/instalacionLocal.md`).
 3. `npm run infraestructura:instalar`, `npm run infraestructura:iniciar` y `npm run infraestructura:verificar` para Qdrant y n8n.
-4. `npm run desarrollo` y abrir http://localhost:3000/api/salud (sin base de datos) y http://localhost:3000/api/salud/base-datos (verifica MySQL; responde 503 si no esta disponible).
+4. `npm run sembrar` carga categorias, usuarios, 25 articulos y 150 incidentes (se puede repetir sin duplicar); `npm run datos:verificar` comprueba su integridad.
+5. Con n8n y Qdrant en marcha: `npm run infraestructura:importarCredenciales`, `npm run infraestructura:importarFlujos`, reiniciar con `npm run infraestructura:detener` y `npm run infraestructura:iniciar`, y publicar los articulos con `POST /api/articulos/indexacion` (`{"modo":"indexarTodos"}`). Sin un modelo real, usar `npm run proveedorModeloLocal:iniciar`.
+6. `npm run desarrollo` y abrir http://localhost:3000/api/salud (sin base de datos) y http://localhost:3000/api/salud/base-datos (verifica MySQL; responde 503 si no esta disponible).
 
-Los endpoints sin programar responden `501`. El mapa de archivos por responsable esta en `docs/mapaArchivosPorTarea.md`.
+Los endpoints estan descritos en `docs/api/evidenciasApi.md` y en la coleccion `docs/api/coleccionPostman.json`. El mapa de archivos por responsable esta en `docs/mapaArchivosPorTarea.md`.
 
 ## Pruebas
 `npm run probar`. Las pruebas que necesitan MySQL, Qdrant o n8n se omiten con aviso si el servicio no responde.
