@@ -16,14 +16,15 @@ src/aplicacion/     casosDeUso/ y puertos/salida/
 src/adaptadores/    entrada/http (rutas, controladores, esquemasValidacion, middlewares) y salida (persistencia/mysql, orquestadorN8n)
 src/configuracion/  variablesEntorno, clienteMySql, contenedorDependencias
 n8n/flujos/         workflows exportados (Flujo 1 y Flujo 2)
+scripts/            infraestructuraLocal/ (instalar, iniciar, detener y verificar Qdrant y n8n)
 pruebas/            pruebas unitarias y de integracion (node:test)
 docs/               arquitectura, contratos n8n, pruebas, informe, evidencias de API
 ```
 
 ## Puesta en marcha
-1. Instalar y preparar MySQL 8 desde el repositorio `base-datos-sistema-incidentes` (ver `docs/instalacionLocal.md`).
-2. Aplicar las migraciones con `npm run migrar` en ese repositorio.
-3. En este repositorio: copiar `.env.example` a `.env`, completarlo y ejecutar `npm install`.
+1. Instalar y preparar MySQL 8 desde el repositorio `base-datos-sistema-incidentes` y aplicar las migraciones con `npm run migrar` (ver `docs/instalacionLocal.md`).
+2. En este repositorio: copiar `.env.example` a `.env`, completarlo y ejecutar `npm ci`.
+3. `npm run infraestructura:instalar`, `npm run infraestructura:iniciar` y `npm run infraestructura:verificar` para Qdrant y n8n.
 4. `npm run desarrollo` y abrir http://localhost:3000/api/salud (sin base de datos) y http://localhost:3000/api/salud/base-datos (verifica MySQL; responde 503 si no esta disponible).
 
 Los endpoints sin programar responden `501`. Cada archivo indica su responsable y su historia de ClickUp en la cabecera; el mapa esta en `docs/mapaArchivosPorTarea.md`.
