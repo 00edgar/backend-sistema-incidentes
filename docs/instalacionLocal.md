@@ -52,6 +52,8 @@ Si se cambia un puerto en `.env`, los scripts lo respetan.
 | `npm run infraestructura:importarFlujos` | Importa y publica los flujos de `n8n/flujos/`; reiniciar n8n despues |
 | `npm run proveedorModeloLocal:iniciar` | Servicio local de embeddings en el puerto 8081 |
 | `npm run proveedorModelo:probarEmbedding` | Valida el proveedor de embeddings configurado |
+| `npm run busquedaSemantica:indexarPrueba` | Indexa los articulos elegibles en la coleccion `pruebasBusquedaSemantica` |
+| `npm run busquedaSemantica:calibrar` | Mide similitudes con consultas de ejemplo y sugiere `UMBRAL_SIMILITUD` |
 
 Registros en `.herramientasLocales/registros/`. Datos de Qdrant y n8n en `.herramientasLocales/datos/`. La carpeta no se versiona.
 
@@ -60,7 +62,7 @@ Registros en `.herramientasLocales/registros/`. Datos de Qdrant y n8n en `.herra
 |---|---|
 | Backend | `PUERTO_BACKEND`, `ORIGEN_PERMITIDO_FRONTEND` |
 | MySQL | `MYSQL_HOST`, `MYSQL_PUERTO`, `MYSQL_USUARIO`, `MYSQL_CLAVE`, `MYSQL_BASE_DATOS`, `MYSQL_CONEXIONES_MAXIMAS`, `MYSQL_TIMEOUT_CONEXION_MILISEGUNDOS`, `MYSQL_TIMEOUT_CONSULTA_MILISEGUNDOS` |
-| n8n | `N8N_URL_BASE`, `N8N_URL_WEBHOOK_ASISTENTE_RAG`, `N8N_URL_WEBHOOK_INDEXACION`, `N8N_TOKEN_SECRETO`, `N8N_TIMEOUT_MILISEGUNDOS` |
+| n8n | `N8N_URL_BASE`, `N8N_URL_WEBHOOK_ASISTENTE_RAG`, `N8N_URL_WEBHOOK_INDEXACION`, `N8N_URL_WEBHOOK_BUSQUEDA_SEMANTICA`, `N8N_TOKEN_SECRETO`, `N8N_TIMEOUT_MILISEGUNDOS` |
 | Asistente | `UMBRAL_SIMILITUD`, `LIMITE_MINIMO_FUENTES`, `LIMITE_MAXIMO_FUENTES` |
 | Qdrant | `QDRANT_URL`, `QDRANT_PUERTO_GRPC`, `QDRANT_COLECCION` |
 | Proveedor de modelos | `PROVEEDOR_MODELO_URL_BASE`, `PROVEEDOR_MODELO_API_KEY`, `PROVEEDOR_MODELO_NOMBRE_EMBEDDINGS`, `PROVEEDOR_MODELO_NOMBRE_GENERACION` |
