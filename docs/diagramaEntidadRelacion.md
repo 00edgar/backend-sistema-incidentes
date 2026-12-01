@@ -2,6 +2,8 @@
 
 Modelo de las 8 entidades, tal como lo crean las migraciones `001` a `004` en MySQL 8 (InnoDB, utf8mb4).
 
+Version final exportada: [SVG](diagramas/diagramaEntidadRelacion.svg) y [PNG](diagramas/diagramaEntidadRelacion.png). Fuente: `docs/diagramas/diagramaEntidadRelacion.mmd` (debe coincidir con el bloque de abajo).
+
 ```mermaid
 erDiagram
   usuarios ||--o{ incidentes : "es responsable de"
