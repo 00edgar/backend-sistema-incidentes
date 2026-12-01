@@ -20,3 +20,9 @@ export function manejadorErrores(error, req, res, next) {
   console.error(errorFinal);
   return res.status(500).json({ error: { codigo: 'ERROR_INTERNO', mensaje: 'Error interno del servidor' } });
 }
+
+export function envolverAsincrono(manejador) {
+  return (req, res, next) => {
+    Promise.resolve(manejador(req, res, next)).catch(next);
+  };
+}
