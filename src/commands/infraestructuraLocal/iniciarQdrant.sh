@@ -5,7 +5,7 @@ set -euo pipefail
 
 EJECUTABLE_QDRANT="$CARPETA_HERRAMIENTAS/qdrant/qdrant"
 if [ ! -x "$EJECUTABLE_QDRANT" ]; then
-  echo "Qdrant no esta instalado. Ejecutar scripts/infraestructuraLocal/instalarQdrant.sh" >&2
+  echo "Qdrant no esta instalado. Ejecutar src/commands/infraestructuraLocal/instalarQdrant.sh" >&2
   exit 1
 fi
 

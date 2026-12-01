@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from './comun/configuracionConexion.js';
+import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from '../database/configuracionConexion.js';
 
 export async function ejecutarArchivoSql({ conexion, rutaArchivo }) {
   const contenidoSql = await readFile(rutaArchivo, 'utf8');
@@ -17,7 +17,7 @@ export async function ejecutarArchivoSql({ conexion, rutaArchivo }) {
 async function ejecutar() {
   const rutaRelativa = process.argv[2];
   if (!rutaRelativa) {
-    console.error('Uso: node scripts/ejecutarScriptSql.js <archivo.sql>');
+    console.error('Uso: node src/commands/ejecutarScriptSql.js <archivo.sql>');
     return 1;
   }
   cargarVariablesDesdeArchivoEnv();

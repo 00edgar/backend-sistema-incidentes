@@ -2,7 +2,7 @@
 set -euo pipefail
 
 CARPETA_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RAIZ_REPOSITORIO="$(cd "$CARPETA_SCRIPTS/../.." && pwd)"
+RAIZ_REPOSITORIO="$(cd "$CARPETA_SCRIPTS/../../.." && pwd)"
 CARPETA_HERRAMIENTAS="$RAIZ_REPOSITORIO/.herramientasLocales"
 CARPETA_DATOS="$CARPETA_HERRAMIENTAS/datos"
 CARPETA_REGISTROS="$CARPETA_HERRAMIENTAS/registros"

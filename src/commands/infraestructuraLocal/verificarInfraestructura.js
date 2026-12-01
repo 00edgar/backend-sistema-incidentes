@@ -69,7 +69,7 @@ export function formatearResultado({ servicio, cumple, detalle }) {
 
 async function ejecutar() {
   const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
-  dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });
+  dotenv.config({ path: path.resolve(carpetaActual, '../../../.env') });
   const resultados = await verificarInfraestructura(process.env);
   for (const resultado of resultados) console.log(formatearResultado(resultado));
   return resultados.every(({ cumple }) => cumple) ? 0 : 1;

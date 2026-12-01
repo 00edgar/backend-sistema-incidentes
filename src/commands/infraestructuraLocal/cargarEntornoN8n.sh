@@ -5,7 +5,7 @@ set -euo pipefail
 
 EJECUTABLE_N8N="$CARPETA_HERRAMIENTAS/n8n/node_modules/.bin/n8n"
 if [ ! -x "$EJECUTABLE_N8N" ]; then
-  echo "n8n no esta instalado. Ejecutar scripts/infraestructuraLocal/instalarN8n.sh" >&2
+  echo "n8n no esta instalado. Ejecutar src/commands/infraestructuraLocal/instalarN8n.sh" >&2
   exit 1
 fi
 

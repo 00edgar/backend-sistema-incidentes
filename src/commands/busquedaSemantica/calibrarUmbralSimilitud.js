@@ -7,7 +7,7 @@ import { consultarBusquedaSemantica } from './clienteBusquedaSemantica.js';
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 
 function leerConsultas() {
-  const ruta = path.resolve(carpetaActual, '../../pruebas/datos/consultasEjemploBusqueda.json');
+  const ruta = path.resolve(carpetaActual, '../../../pruebas/datos/consultasEjemploBusqueda.json');
   return JSON.parse(fs.readFileSync(ruta, 'utf8'));
 }
 
@@ -65,7 +65,7 @@ export async function calibrarUmbralSimilitud({ urlWebhook, tokenSecreto, colecc
 const esEjecucionDirecta = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (esEjecucionDirecta) {
-  dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });
+  dotenv.config({ path: path.resolve(carpetaActual, '../../../.env') });
   const indiceArgumento = process.argv.indexOf('--coleccion');
   const coleccion = indiceArgumento >= 0 ? process.argv[indiceArgumento + 1] : process.env.QDRANT_COLECCION;
   const resultado = await calibrarUmbralSimilitud({

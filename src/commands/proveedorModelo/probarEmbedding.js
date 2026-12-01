@@ -47,7 +47,7 @@ export async function probarEmbedding(entorno, solicitar = fetch) {
 const esEjecucionDirecta = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (esEjecucionDirecta) {
-  dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env') });
+  dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../.env') });
   try {
     const resultado = await probarEmbedding(process.env);
     console.log(`Cumple     Proveedor de modelos: ${resultado.modelo}, ${resultado.dimensiones} dimensiones`);

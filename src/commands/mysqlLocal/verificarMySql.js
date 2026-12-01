@@ -1,4 +1,4 @@
-import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion } from '../comun/configuracionConexion.js';
+import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion } from '../../database/configuracionConexion.js';
 
 const VERSION_MINIMA = [8, 0, 16];
 

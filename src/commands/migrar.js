@@ -1,8 +1,8 @@
 import path from 'node:path';
-import { aplicarMigraciones, consultarEstadoMigraciones, ErrorMigracion } from './migraciones/ejecutorMigraciones.js';
-import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from './comun/configuracionConexion.js';
+import { aplicarMigraciones, consultarEstadoMigraciones, ErrorMigracion } from '../database/ejecutorMigraciones.js';
+import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from '../database/configuracionConexion.js';
 
-const carpetaMigraciones = path.join(raizRepositorio, 'migraciones');
+const carpetaMigraciones = path.join(raizRepositorio, 'src/database/migraciones');
 const comando = process.argv[2] || 'aplicar';
 
 async function ejecutar() {

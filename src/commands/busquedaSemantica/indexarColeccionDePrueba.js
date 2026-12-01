@@ -27,7 +27,7 @@ const esEjecucionDirecta = process.argv[1] && path.resolve(process.argv[1]) === 
 
 if (esEjecucionDirecta) {
   const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
-  dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });
+  dotenv.config({ path: path.resolve(carpetaActual, '../../../.env') });
   const indiceArgumento = process.argv.indexOf('--coleccion');
   const coleccion = indiceArgumento >= 0 ? process.argv[indiceArgumento + 1] : undefined;
   const resultado = await indexarColeccionDePrueba({ entorno: process.env, coleccion });
