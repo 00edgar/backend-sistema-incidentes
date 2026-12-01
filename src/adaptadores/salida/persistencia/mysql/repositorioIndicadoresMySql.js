@@ -34,6 +34,10 @@ function construirFiltroIncidentes(filtros = {}) {
   };
 }
 
+function convertirFechaSinHora(valor) {
+  return valor instanceof Date ? valor.toISOString().slice(0, 10) : valor;
+}
+
 function convertirCantidad(fila, nombreCampo) {
   return Number(fila[nombreCampo] ?? 0);
 }
@@ -103,7 +107,7 @@ export class RepositorioIndicadoresMySql extends PuertoRepositorioIndicadores {
       );
       return filas.map((fila) => ({
         anioSemana: Number(fila.anioSemana),
-        inicioSemana: fila.inicioSemana,
+        inicioSemana: convertirFechaSinHora(fila.inicioSemana),
         cantidad: convertirCantidad(fila, 'cantidad'),
       }));
     }
@@ -119,7 +123,7 @@ export class RepositorioIndicadoresMySql extends PuertoRepositorioIndicadores {
       filtro.parametros,
     );
     return filas.map((fila) => ({
-      fecha: fila.fecha,
+      fecha: convertirFechaSinHora(fila.fecha),
       cantidad: convertirCantidad(fila, 'cantidad'),
     }));
   }
