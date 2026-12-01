@@ -1,11 +1,4 @@
-/**
- * ADAPTADOR DE SALIDA. Implementa los indicadores con consultas parametrizadas de MySQL.
- *
- * Responsable: Dev2 | Historia ClickUp: 2.4 / 2.5 | RF06, RF07
- */
-
-import { PuertoRepositorioIndicadores } from '../../../../aplicacion/puertos/salida/puertoRepositorioIndicadores.js';
-import { ESTADOS_INCIDENTE } from '../../../../dominio/constantes/estadosIncidente.js';
+import { ESTADOS_INCIDENTE } from '../models/constantes.js';
 
 function construirFiltroIncidentes(filtros = {}) {
   const condiciones = [];
@@ -42,9 +35,8 @@ function convertirCantidad(fila, nombreCampo) {
   return Number(fila[nombreCampo] ?? 0);
 }
 
-export class RepositorioIndicadoresMySql extends PuertoRepositorioIndicadores {
+export class RepositorioIndicadores {
   constructor({ clienteMySql }) {
-    super();
     this.clienteMySql = clienteMySql;
   }
 

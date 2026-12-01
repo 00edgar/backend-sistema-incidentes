@@ -1,12 +1,4 @@
-/**
- * ADAPTADOR DE SALIDA. Implementa PuertoRepositorioCalificaciones con MySQL (mysql2).
- *
- * Responsable: Dev2 | Historia ClickUp: 2.6.2 | RF08
- */
-
-import { PuertoRepositorioCalificaciones } from '../../../../aplicacion/puertos/salida/puertoRepositorioCalificaciones.js';
-import { ErrorNoEncontrado } from '../../../../dominio/errores/errorNoEncontrado.js';
-import { ErrorConflictoDeDatos } from '../../../../dominio/errores/errorConflictoDeDatos.js';
+import { ErrorConflictoDeDatos, ErrorNoEncontrado } from '../models/errores.js';
 
 function mapearCalificacion(fila) {
   return {
@@ -17,9 +9,8 @@ function mapearCalificacion(fila) {
   };
 }
 
-export class RepositorioCalificacionesMySql extends PuertoRepositorioCalificaciones {
+export class RepositorioCalificaciones {
   constructor({ clienteMySql }) {
-    super();
     this.clienteMySql = clienteMySql;
   }
 
@@ -33,7 +24,6 @@ export class RepositorioCalificacionesMySql extends PuertoRepositorioCalificacio
 
   async crear(datosCalificacion) {
     return this.clienteMySql.ejecutarEnTransaccion(async (transaccion) => {
-      // Bloquear la respuesta serializa las calificaciones aunque la tabla no tenga indice unico.
       const respuestas = await transaccion.consultar(
         'SELECT id FROM respuestas_asistente WHERE id = ? FOR UPDATE',
         [datosCalificacion.idRespuestaAsistente],

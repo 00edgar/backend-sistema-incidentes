@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-import { traducirErrorBaseDatos } from '../adaptadores/salida/persistencia/mysql/traductorErroresMySql.js';
+import { traducirErrorBaseDatos } from './traductorErroresMySql.js';
 
 const HOSTS_LOCALES = new Set(['127.0.0.1', 'localhost', '::1']);
 

@@ -1,8 +1,9 @@
-import { ErrorBaseDatosNoDisponible } from '../../../../dominio/errores/errorBaseDatosNoDisponible.js';
-import { ErrorConflictoDeDatos } from '../../../../dominio/errores/errorConflictoDeDatos.js';
-import { ErrorDeDominio } from '../../../../dominio/errores/errorDeDominio.js';
-import { ErrorIntegridadDeDatos } from '../../../../dominio/errores/errorIntegridadDeDatos.js';
-
+import {
+  ErrorBaseDatosNoDisponible,
+  ErrorConflictoDeDatos,
+  ErrorDeDominio,
+  ErrorIntegridadDeDatos,
+} from '../models/errores.js';
 const CODIGOS_DE_CONFLICTO = new Map([
   ['ER_DUP_ENTRY', 'Ya existe un registro con ese valor unico.'],
   ['ER_ROW_IS_REFERENCED', 'El registro esta en uso por otros datos y no se puede eliminar.'],
