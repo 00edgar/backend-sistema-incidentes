@@ -17,4 +17,75 @@ Endpoints del backend:
 | POST | /api/incidentes/:idIncidente/asistencias | Pedir asistencia inteligente |
 | GET | /api/incidentes/:idIncidente/asistencias | Historial de asistencias |
 | POST | /api/respuestas/:idRespuestaAsistente/calificaciones | Calificar 1 a 5 |
-| GET | /api/indicadores/total-por-periodo, por-categoria, tendencia, tasa-resolucion, tiempo-promedio-resolucion, categoria-mas-recurrente, por-prioridad | Los 7 indicadores |
+| GET | /api/indicadores/total-por-periodo | Total de incidentes en el periodo |
+| GET | /api/indicadores/por-categoria | Cantidad y porcentaje por categoria |
+| GET | /api/indicadores/tendencia | Tendencia diaria o semanal |
+| GET | /api/indicadores/tasa-resolucion | Total, resueltos y tasa |
+| GET | /api/indicadores/tiempo-promedio-resolucion | Promedio de horas por categoria |
+| GET | /api/indicadores/categoria-mas-recurrente | Categoria con mas incidentes |
+| GET | /api/indicadores/por-prioridad | Cantidad y porcentaje por prioridad |
+
+## Indicadores (RF06 y RF07)
+
+Todos los indicadores aceptan estos parametros opcionales:
+
+- `fechaInicio` y `fechaFin`: fechas `YYYY-MM-DD`; ambos limites son inclusivos.
+- `categoriaId`: identificador entero positivo.
+- `prioridad`: `Baja`, `Media`, `Alta` o `Critica` (tambien se acepta en minusculas).
+- `agrupacion`: solo para tendencia; `dia` o `semana`. Si se omite, se agrupa por dia.
+
+Ejemplo: `GET /api/indicadores/total-por-periodo?fechaInicio=2026-01-01&fechaFin=2026-01-31&categoriaId=2&prioridad=alta`
+
+Respuestas de ejemplo:
+
+```json
+{ "totalIncidentes": 12 }
+```
+
+```json
+[
+  { "categoriaId": 2, "nombre": "Redes", "cantidad": 8, "porcentaje": 66.67 },
+  { "categoriaId": 1, "nombre": "Equipos", "cantidad": 4, "porcentaje": 33.33 }
+]
+```
+
+La tendencia diaria responde con `fecha` y `cantidad`; la semanal con `anioSemana`, `inicioSemana` y `cantidad`. La tasa de resolucion responde con `totalIncidentes`, `incidentesResueltos` y `tasaResolucion`. Los promedios por categoria incluyen `categoriaId`, `nombre`, `cantidad` y `promedioHoras`. Si un filtro no encuentra incidentes, se devuelven ceros o listas vacias con HTTP 200.
+
+## Historial y calificacion de asistencia (RF08)
+
+`GET /api/incidentes/:idIncidente/asistencias` devuelve las consultas de la mas reciente a la mas antigua. Cada consulta incluye una respuesta (o `null`), las fuentes con titulo, `similitud` entre 0 y 1 y `porcentajeSimilitud`, y una calificacion (o `null`).
+
+```json
+[
+  {
+    "id": 20,
+    "idIncidente": 1,
+    "pregunta": "Como restablezco la red?",
+    "fecha": "2026-01-02T12:00:00.000Z",
+    "estado": "Respondida",
+    "respuesta": {
+      "id": 30,
+      "respuesta": "Reinicie el equipo de red.",
+      "fecha": "2026-01-02T12:01:00.000Z",
+      "fuentes": [
+        {
+          "id": 41,
+          "idArticulo": 8,
+          "tituloArticulo": "Restablecer router",
+          "similitud": 0.87,
+          "porcentajeSimilitud": 87
+        }
+      ],
+      "calificacion": { "id": 51, "puntuacion": 5, "comentario": "Muy util" }
+    }
+  }
+]
+```
+
+`POST /api/respuestas/:idRespuestaAsistente/calificaciones` recibe un entero JSON `puntuacion` entre 1 y 5 y un `comentario` opcional de hasta 500 caracteres:
+
+```json
+{ "puntuacion": 4, "comentario": "La respuesta fue util" }
+```
+
+Una calificacion nueva responde HTTP 201. La puntuacion invalida responde 400; una respuesta inexistente, 404; y una respuesta ya calificada, 409.
