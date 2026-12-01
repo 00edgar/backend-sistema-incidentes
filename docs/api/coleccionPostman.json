@@ -1,0 +1,595 @@
+{
+  "info": {
+    "name": "Sistema de incidentes - API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "urlBase",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Salud",
+      "item": [
+        {
+          "name": "Servidor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/salud",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "salud"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Base de datos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/salud/base-datos",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "salud",
+                "base-datos"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incidentes",
+      "item": [
+        {
+          "name": "Registrar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/incidentes",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Impresora sin conexion\",\n  \"descripcion\": \"No responde\",\n  \"idCategoria\": 2,\n  \"prioridad\": \"Alta\",\n  \"idUsuarioResponsable\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar con filtros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/incidentes?prioridad=Critica&estado=Abierto",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes"
+              ],
+              "query": [
+                {
+                  "key": "prioridad",
+                  "value": "Critica"
+                },
+                {
+                  "key": "estado",
+                  "value": "Abierto"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detalle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/incidentes/1",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/incidentes/1/estado",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"En progreso\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalogos",
+      "item": [
+        {
+          "name": "Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/usuarios",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Categorias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/categorias",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Articulos",
+      "item": [
+        {
+          "name": "Listar activos y verificados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/articulos?estado=Activo&verificado=true",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "articulos"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "Activo"
+                },
+                {
+                  "key": "verificado",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/articulos",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "articulos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"[Software] Ejemplo\",\n  \"problema\": \"Problema\",\n  \"sintomas\": \"Sintomas\",\n  \"causa\": \"Causa\",\n  \"solucion\": \"Solucion\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/articulos/1",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "articulos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"[Software] Ejemplo\",\n  \"problema\": \"Problema\",\n  \"sintomas\": \"Sintomas\",\n  \"causa\": \"Causa\",\n  \"solucion\": \"Solucion\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/articulos/1/estado",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "articulos",
+                "1",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Inactivo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Indexar todos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/articulos/indexacion",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "articulos",
+                "indexacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modo\": \"indexarTodos\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asistente",
+      "item": [
+        {
+          "name": "Pedir asistencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/incidentes/1/asistencias",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "asistencias"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pregunta\": \"El equipo esta muy lento\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Historial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/incidentes/1/asistencias",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "incidentes",
+                "1",
+                "asistencias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Calificar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{urlBase}}/respuestas/1/calificaciones",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "respuestas",
+                "1",
+                "calificaciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"puntuacion\": 4,\n  \"comentario\": \"Util\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Indicadores",
+      "item": [
+        {
+          "name": "Total por periodo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/total-por-periodo?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "total-por-periodo"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Por categoria",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/por-categoria?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "por-categoria"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tendencia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/tendencia?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "tendencia"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tasa de resolucion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/tasa-resolucion?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "tasa-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tiempo promedio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/tiempo-promedio-resolucion?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "tiempo-promedio-resolucion"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Categoria mas recurrente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/categoria-mas-recurrente?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "categoria-mas-recurrente"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Por prioridad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{urlBase}}/indicadores/por-prioridad?fechaInicio=2026-06-01&fechaFin=2026-11-27",
+              "host": [
+                "{{urlBase}}"
+              ],
+              "path": [
+                "indicadores",
+                "por-prioridad"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-11-27"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
