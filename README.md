@@ -10,7 +10,7 @@ analitica/      consultasIndicadores.sql (los 7 indicadores, SQL real)
 verificacion/   verificarArticulosConocimiento.sql, verificarIntegridadDatos.sql, verificarIndicadoresContraDatos.sql
 scripts/        migrar.js, ejecutarScriptSql.js, cargarDatosIniciales.js, migraciones/ (ejecutor), comun/ (conexion), mysqlLocal/ (instalacion y arranque)
 pruebas/        pruebas del ejecutor y de las restricciones contra MySQL real (node:test)
-docs/           datosArticulosConocimiento.md, diagramaEntidadRelacion.md, instalacionLocal.md
+docs/           datosArticulosConocimiento.md, diagramaEntidadRelacion.md, diagramas/ (ER en mmd, svg y png), instalacionLocal.md
 ```
 
 ## Uso
