@@ -48,6 +48,10 @@ Si se cambia un puerto en `.env`, los scripts lo respetan.
 | `npm run infraestructura:iniciar` | Arranca Qdrant y n8n en segundo plano y espera a que respondan |
 | `npm run infraestructura:detener` | Detiene Qdrant y n8n |
 | `npm run infraestructura:verificar` | Muestra `Cumple` o `No cumple` para MySQL, Qdrant y n8n |
+| `npm run infraestructura:importarCredenciales` | Crea en n8n la credencial de MySQL a partir de `MYSQL_*` |
+| `npm run infraestructura:importarFlujos` | Importa y publica los flujos de `n8n/flujos/`; reiniciar n8n despues |
+| `npm run proveedorModeloLocal:iniciar` | Servicio local de embeddings en el puerto 8081 |
+| `npm run proveedorModelo:probarEmbedding` | Valida el proveedor de embeddings configurado |
 
 Registros en `.herramientasLocales/registros/`. Datos de Qdrant y n8n en `.herramientasLocales/datos/`. La carpeta no se versiona.
 

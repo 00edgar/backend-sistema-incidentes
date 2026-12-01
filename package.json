@@ -14,7 +14,11 @@
     "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
     "infraestructura:iniciar": "bash scripts/infraestructuraLocal/iniciarServiciosLocales.sh",
     "infraestructura:detener": "bash scripts/infraestructuraLocal/detenerServiciosLocales.sh",
-    "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js"
+    "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js",
+    "infraestructura:importarFlujos": "bash scripts/infraestructuraLocal/importarFlujosN8n.sh",
+    "infraestructura:importarCredenciales": "bash scripts/infraestructuraLocal/importarCredencialesN8n.sh",
+    "proveedorModeloLocal:iniciar": "node scripts/proveedorModeloLocal/servidorEmbeddingsLocal.js",
+    "proveedorModelo:probarEmbedding": "node scripts/proveedorModelo/probarEmbedding.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
