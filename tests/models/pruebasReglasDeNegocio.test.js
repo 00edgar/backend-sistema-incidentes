@@ -1,9 +1,3 @@
-/**
- * Pruebas unitarias de las reglas de dominio. Se marcan como pendientes hasta que se implementen.
- *
- * Responsable: Dev3 | Historia ClickUp: 1.9.2 / 1.10.2 | RF01, RF02
- */
-
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ErrorDeValidacion } from '../../src/models/errores.js';

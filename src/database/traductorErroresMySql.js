@@ -1,7 +1,7 @@
 import {
   ErrorBaseDatosNoDisponible,
   ErrorConflictoDeDatos,
-  ErrorDeDominio,
+  ErrorControlado,
   ErrorIntegridadDeDatos,
 } from '../models/errores.js';
 const CODIGOS_DE_CONFLICTO = new Map([
@@ -47,7 +47,7 @@ const CODIGOS_DE_NO_DISPONIBILIDAD = new Set([
 ]);
 
 export function traducirErrorBaseDatos(error) {
-  if (error instanceof ErrorDeDominio) return error;
+  if (error instanceof ErrorControlado) return error;
   const codigo = error && error.code;
   const detallesTecnicos = { codigoMySql: codigo };
   if (CODIGOS_DE_CONFLICTO.has(codigo)) return new ErrorConflictoDeDatos(CODIGOS_DE_CONFLICTO.get(codigo), detallesTecnicos);

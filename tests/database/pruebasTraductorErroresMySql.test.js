@@ -62,7 +62,7 @@ describe('traductor de errores de MySQL', () => {
     assert.ok(traducirErrorBaseDatos(new Error('Pool is closed.')) instanceof ErrorBaseDatosNoDisponible);
   });
 
-  test('un error de dominio pasa sin cambios', () => {
+  test('un error controlado pasa sin cambios', () => {
     const original = new ErrorNoEncontrado('no existe');
     assert.equal(traducirErrorBaseDatos(original), original);
   });

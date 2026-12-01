@@ -1,9 +1,3 @@
-/**
- * Prueba de humo: el servidor arranca y responde en /api/salud sin base de datos.
- *
- * Responsable: Dev3 | Historia ClickUp: 1.8.2 | Transversal
- */
-
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';

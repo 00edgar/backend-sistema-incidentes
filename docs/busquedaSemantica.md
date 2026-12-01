@@ -43,7 +43,7 @@ Los numeros se midieron con el proveedor local de embeddings (`npm run proveedor
 
 ## Recalibrar con otro proveedor
 1. Configurar `PROVEEDOR_MODELO_*` en `.env` y arrancar los servicios.
-2. Cargar los articulos de ejemplo (repositorio de base de datos) y publicar los flujos: `npm run infraestructura:importarFlujos`, reiniciar n8n.
+2. Cargar los articulos de ejemplo (`npm run articulos:cargar`) y publicar los flujos: `npm run infraestructura:importarFlujos`, reiniciar n8n.
 3. `npm run busquedaSemantica:indexarPrueba`: indexa los articulos elegibles en `pruebasBusquedaSemantica` con el flujo de indexacion; nunca escribe en `QDRANT_COLECCION`.
 4. `npm run busquedaSemantica:calibrar`: imprime la similitud de cada consulta y el umbral sugerido. Si los grupos se traslapan lo indica.
 5. Fijar el valor en `UMBRAL_SIMILITUD` y reiniciar n8n.
