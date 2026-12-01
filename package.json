@@ -14,6 +14,8 @@
     "mysql:verificar": "node scripts/mysqlLocal/verificarMySql.js",
     "migrar": "node scripts/migrar.js aplicar",
     "migrar:estado": "node scripts/migrar.js estado",
+    "articulos:cargar": "node scripts/ejecutarScriptSql.js seeds/datosArticulosConocimiento.sql",
+    "articulos:verificar": "node scripts/ejecutarScriptSql.js verificacion/verificarArticulosConocimiento.sql",
     "sembrar": "node scripts/cargarDatosIniciales.js",
     "probar": "node --test --test-concurrency=1"
   },
