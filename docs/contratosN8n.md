@@ -47,11 +47,15 @@ Orden de mayor a menor similitud. `suficientes` es `true` con al menos `LIMITE_M
 Errores: `400` (descripcion vacia, umbral fuera de 0 a 1, limite fuera de rango, coleccion no valida), `401` (token), `502` con `{ "estado": "Error", "mensaje": "..." }` si falla el servicio de embeddings, Qdrant no responde o la coleccion no existe.
 
 ## Flujo 2 - Asistencia RAG (Dev3, RF04 y RF05)
-`POST N8N_URL_WEBHOOK_ASISTENTE_RAG`
+`POST N8N_URL_WEBHOOK_ASISTENTE_RAG` (`/webhook/asistencia-rag`). Cabecera `x-token-secreto`.
 ```json
-{ "idConsulta": 10, "idIncidente": 5, "descripcion": "texto", "umbralSimilitud": 0.6, "limiteResultados": 5 }
+{ "idConsulta": 10, "idIncidente": 5, "descripcion": "texto", "umbralSimilitud": 0.6, "limiteResultados": 5, "coleccion": "articulosConocimiento" }
 ```
-Respuesta exitosa:
+Obligatorios: `idConsulta`, `idIncidente` (enteros positivos) y `descripcion` (hasta 4000 caracteres). Sin `umbralSimilitud` se usa `UMBRAL_SIMILITUD`; sin `limiteResultados`, `LIMITE_MAXIMO_FUENTES`; sin `coleccion`, `QDRANT_COLECCION`. `limiteResultados` va entre `LIMITE_MINIMO_FUENTES` y `LIMITE_MAXIMO_FUENTES`.
+
+Pasos: valida la solicitud, consulta la busqueda semantica, y solo con al menos `LIMITE_MINIMO_FUENTES` articulos arma el contexto y llama al modelo de generacion (`PROVEEDOR_MODELO_URL_BASE/v1/chat/completions`, modelo `PROVEEDOR_MODELO_NOMBRE_GENERACION`). La respuesta del modelo debe ser un objeto con `solucionSugerida` y al menos un paso en `pasos`.
+
+Respuesta `200` exitosa:
 ```json
 {
   "estado": "Respondida",
@@ -60,8 +64,14 @@ Respuesta exitosa:
   "fuentes": [{ "idArticulo": 3, "titulo": "texto", "similitud": 0.82 }]
 }
 ```
-Sin fuentes relevantes: `{ "estado": "Sin resultados", "mensaje": "No hay informacion suficiente" }` (sin inventar soluciones).
-Error del servicio (embeddings, proveedor): codigo HTTP 5xx o `{ "estado": "Error", "mensaje": "..." }`.
+`fuentes` son los articulos entregados al modelo, de mayor a menor similitud (de 3 a 5).
+
+Respuesta `200` sin fuentes suficientes, sin llamar al modelo: `{ "estado": "Sin resultados", "mensaje": "No hay informacion suficiente" }`.
+
+Errores:
+- `400` con `{ "estado": "Error", "mensaje": "Solicitud invalida", "errores": [{ "campo": "idConsulta", "mensaje": "texto" }] }`.
+- `401` si falta el token o es incorrecto.
+- `502` con `{ "estado": "Error", "mensaje": "..." }` si la busqueda, la base vectorial, los embeddings o el modelo no responden, o si el modelo devuelve una salida sin el formato esperado. El mensaje no incluye direcciones ni credenciales.
 
 ## Validaciones que hace el backend
 - Descripcion vacia: no se llama a n8n.
