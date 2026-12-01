@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
-const textoFlujo = fs.readFileSync(path.resolve(carpetaActual, '../../n8n/flujos/flujoIndexacionArticulos.json'), 'utf8');
+const textoFlujo = fs.readFileSync(path.resolve(carpetaActual, '../../src/commands/n8n/flujos/flujoIndexacionArticulos.json'), 'utf8');
 const flujo = JSON.parse(textoFlujo);
 
 function buscarNodo(nombre) {

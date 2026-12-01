@@ -13,7 +13,7 @@ identificador_del_flujo() {
   node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).id" "$1"
 }
 
-for archivo in "$RAIZ_REPOSITORIO"/n8n/flujos/*.json; do
+for archivo in "$RAIZ_REPOSITORIO"/src/commands/n8n/flujos/*.json; do
   cantidad_nodos="$(cantidad_de_nodos "$archivo")"
   if [ "$cantidad_nodos" -eq 0 ]; then
     echo "Omitido (sin nodos todavia): $(basename "$archivo")"

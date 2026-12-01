@@ -1,6 +1,6 @@
 # Busqueda semantica con umbral configurable (2.2, RF04)
 
-Flujo `n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webhook/busqueda-semantica`. Recibe la descripcion de un incidente, genera su embedding y devuelve de 3 a 5 articulos parecidos con similitud y metadatos. Contrato en `docs/contratosN8n.md`. La coleccion la llena el flujo de indexacion (`docs/indexacionArticulos.md`).
+Flujo `src/commands/n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webhook/busqueda-semantica`. Recibe la descripcion de un incidente, genera su embedding y devuelve de 3 a 5 articulos parecidos con similitud y metadatos. Contrato en `docs/contratosN8n.md`. La coleccion la llena el flujo de indexacion (`docs/indexacionArticulos.md`).
 
 ## Pasos del flujo
 1. Valida token (`x-token-secreto`), descripcion, umbral, limite y coleccion.
