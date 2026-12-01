@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import express from 'express';
 import { manejadorErrores, rutaNoEncontrada } from '../../src/utils/manejadorErrores.js';
-import { crearRutasIndicadores } from '../../src/routes/rutasIndicadores.js';
+import { crearRutasIndicadores } from '../../src/factories/fabricaRutasIndicadores.js';
 import { RepositorioIndicadores } from '../../src/repositories/repositorioIndicadores.js';
 import { ServicioIndicadores } from '../../src/services/servicioIndicadores.js';
 import { crearClienteMySql } from '../../src/database/clienteMySql.js';

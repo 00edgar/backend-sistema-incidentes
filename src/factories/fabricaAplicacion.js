@@ -1,11 +1,11 @@
 import cors from 'cors';
 import express from 'express';
-import { crearRutasArticulos } from '../routes/rutasArticulos.js';
-import { crearRutasAsistente } from '../routes/rutasAsistente.js';
-import { crearRutasCatalogos } from '../routes/rutasCatalogos.js';
-import { crearRutasIncidentes } from '../routes/rutasIncidentes.js';
-import { crearRutasIndicadores } from '../routes/rutasIndicadores.js';
-import { crearRutasSalud } from '../routes/rutasSalud.js';
+import { crearRutasArticulos } from './fabricaRutasArticulos.js';
+import { crearRutasAsistente } from './fabricaRutasAsistente.js';
+import { crearRutasCatalogos } from './fabricaRutasCatalogos.js';
+import { crearRutasIncidentes } from './fabricaRutasIncidentes.js';
+import { crearRutasIndicadores } from './fabricaRutasIndicadores.js';
+import { crearRutasSalud } from './fabricaRutasSalud.js';
 import { manejadorErrores, rutaNoEncontrada } from '../utils/manejadorErrores.js';
 
 export function crearAplicacion({ configuracion, servicios, verificarBaseDatos = async () => true }) {

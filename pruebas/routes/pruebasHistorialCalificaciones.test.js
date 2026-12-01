@@ -5,7 +5,7 @@ import { manejadorErrores, rutaNoEncontrada } from '../../src/utils/manejadorErr
 import { RepositorioCalificaciones } from '../../src/repositories/repositorioCalificaciones.js';
 import { RepositorioConsultasAsistente } from '../../src/repositories/repositorioConsultasAsistente.js';
 import { RepositorioIncidentes } from '../../src/repositories/repositorioIncidentes.js';
-import { crearRutasAsistente } from '../../src/routes/rutasAsistente.js';
+import { crearRutasAsistente } from '../../src/factories/fabricaRutasAsistente.js';
 import { ServicioAsistente } from '../../src/services/servicioAsistente.js';
 
 const incidentesExistentes = new Set([1]);
