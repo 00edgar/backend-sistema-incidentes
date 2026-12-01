@@ -8,6 +8,9 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 |---|---|---|
 | `scripts/infraestructuraLocal/` | 1.2 | Transversal |
 | `docs/instalacionLocal.md` | 1.2.3 | Transversal |
+| `docs/arquitectura.md` | 1.3.1 | Transversal |
+| `docs/convenciones.md` | 1.3.1 | Transversal |
+| `docs/decisionesTecnicas.md` | 1.3.1 | Transversal |
 | `src/adaptadores/entrada/http/controladores/controladorIndexacion.js` | 2.1.3 | RF03 |
 | `src/adaptadores/entrada/http/esquemasValidacion/esquemaSolicitarIndexacion.js` | 2.1.3 | RF03 |
 | `src/adaptadores/entrada/http/rutas/rutasIndexacion.js` | 2.1.3 | RF03 |
