@@ -105,7 +105,7 @@ describe('restricciones del modelo de datos en MySQL real', () => {
 
   test('se guardan y recuperan caracteres con acentos y emojis sin perdida', async (contexto) => {
     if (!entorno.disponible) return contexto.skip(entorno.motivo);
-    const texto = 'Configuración del teléfono ñandú 📞';
+    const texto = 'Configuración del teléfono ñandú \u{1F4DE}';
     await entorno.conexion.query('INSERT INTO categorias (nombre) VALUES (?)', [texto.slice(0, 40)]);
     const [[fila]] = await entorno.conexion.query('SELECT nombre FROM categorias WHERE nombre = ?', [texto.slice(0, 40)]);
     assert.equal(fila.nombre, texto.slice(0, 40));

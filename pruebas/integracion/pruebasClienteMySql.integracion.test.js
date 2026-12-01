@@ -57,7 +57,7 @@ describe('cliente MySql contra MySQL real', () => {
 
   test('guarda y recupera acentos, enies y emojis sin perdida', async (contexto) => {
     if (!entorno.disponible) return contexto.skip(entorno.motivo);
-    const titulo = 'Teléfono ñandú 📞';
+    const titulo = 'Teléfono ñandú \u{1F4DE}';
     const { idInsertado } = await cliente.ejecutar('INSERT INTO incidentes_prueba (titulo, idCategoria) VALUES (?, ?)', [titulo, idCategoria]);
     const [fila] = await cliente.consultar('SELECT titulo FROM incidentes_prueba WHERE id = ?', [idInsertado]);
     assert.equal(fila.titulo, titulo);
