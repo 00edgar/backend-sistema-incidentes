@@ -5,13 +5,23 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "iniciar": "node src/servidor.js",
     "desarrollo": "node --watch src/servidor.js",
     "test": "node --test --test-concurrency=1",
-    "probar": "node --test --test-concurrency=1"
+    "probar": "node --test --test-concurrency=1",
+    "infraestructura:instalar": "bash scripts/infraestructuraLocal/instalarQdrant.sh && bash scripts/infraestructuraLocal/instalarN8n.sh",
+    "infraestructura:iniciar": "bash scripts/infraestructuraLocal/iniciarServiciosLocales.sh",
+    "infraestructura:detener": "bash scripts/infraestructuraLocal/detenerServiciosLocales.sh",
+    "infraestructura:verificar": "node scripts/infraestructuraLocal/verificarInfraestructura.js",
+    "infraestructura:importarFlujos": "bash scripts/infraestructuraLocal/importarFlujosN8n.sh",
+    "infraestructura:importarCredenciales": "bash scripts/infraestructuraLocal/importarCredencialesN8n.sh",
+    "proveedorModeloLocal:iniciar": "node scripts/proveedorModeloLocal/servidorEmbeddingsLocal.js",
+    "proveedorModelo:probarEmbedding": "node scripts/proveedorModelo/probarEmbedding.js",
+    "busquedaSemantica:indexarPrueba": "node scripts/busquedaSemantica/indexarColeccionDePrueba.js --coleccion pruebasBusquedaSemantica",
+    "busquedaSemantica:calibrar": "node scripts/busquedaSemantica/calibrarUmbralSimilitud.js --coleccion pruebasBusquedaSemantica"
   },
   "dependencies": {
     "cors": "^2.8.5",
