@@ -6,7 +6,7 @@ MySQL, Qdrant y n8n corren directamente en el equipo.
 - Node.js 22.22 o superior (n8n 2.35 lo exige).
 - `bash`, `curl` y `tar`. En Windows usar WSL2.
 - Para instalar n8n: `python3`, `make` y `g++` (Ubuntu: `sudo apt-get install -y build-essential python3`).
-- MySQL 8.0.16 o superior (lo instala el repositorio `base-datos-sistema-incidentes`).
+- MySQL 8.0.16 o superior (lo instala `npm run mysql:instalar`).
 
 ## Puertos
 | Servicio | Puerto | Variable |
@@ -20,26 +20,26 @@ MySQL, Qdrant y n8n corren directamente en el equipo.
 Si se cambia un puerto en `.env`, los scripts lo respetan.
 
 ## Pasos
-1. MySQL, en `base-datos-sistema-incidentes`:
+1. Preparar el entorno:
    ```bash
    npm ci
    cp .env.example .env
+   ```
+   Definir `MYSQL_CLAVE` y `N8N_TOKEN_SECRETO` en `.env`.
+2. MySQL:
+   ```bash
    npm run mysql:instalar
    npm run mysql:iniciar
    npm run mysql:prepararBaseDatos
    npm run migrar
    ```
-   Definir `MYSQL_CLAVE` en `.env` antes de preparar la base.
-2. Qdrant y n8n, en este repositorio:
+3. Qdrant y n8n:
    ```bash
-   npm ci
-   cp .env.example .env
    npm run infraestructura:instalar
    npm run infraestructura:iniciar
    npm run infraestructura:verificar
    ```
-   Copiar a este `.env` los mismos valores `MYSQL_*` del otro repositorio y cambiar `N8N_TOKEN_SECRETO`.
-3. Backend: `npm run desarrollo` y abrir http://localhost:3000/api/salud.
+4. Backend: `npm run desarrollo` y abrir http://localhost:3000/api/salud.
 
 ## Comandos
 | Comando | Que hace |

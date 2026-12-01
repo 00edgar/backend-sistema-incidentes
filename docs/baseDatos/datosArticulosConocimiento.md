@@ -1,6 +1,6 @@
 # Articulos de conocimiento
 
-25 articulos ficticios en `seeds/datosArticulosConocimiento.sql`, tabla `articulos_conocimiento`.
+25 articulos ficticios en `src/database/seeds/datosArticulosConocimiento.sql`, tabla `articulos_conocimiento`.
 
 ## Contenido
 | Categoria | Articulos | Ids |

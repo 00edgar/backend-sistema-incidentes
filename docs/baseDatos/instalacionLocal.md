@@ -21,7 +21,7 @@ npm run migrar
 
 ## Windows sin WSL2
 1. Instalar MySQL Community Server 8.0 con el instalador oficial (MySQL Installer) y anotar la clave de root.
-2. Abrir MySQL Shell o el cliente `mysql` como root y ejecutar el contenido de `scripts/mysqlLocal/crearBaseDatosYUsuario.sql` reemplazando los marcadores: `__BASE_DATOS__` (por ejemplo `incidentes`), `__USUARIO__`, `__CLAVE__` y `__PATRON_BASES_DE_PRUEBA__` (por ejemplo `incidentes\\_prueba\\_%`).
+2. Abrir MySQL Shell o el cliente `mysql` como root y ejecutar el contenido de `src/commands/mysqlLocal/crearBaseDatosYUsuario.sql` reemplazando los marcadores: `__BASE_DATOS__` (por ejemplo `incidentes`), `__USUARIO__`, `__CLAVE__` y `__PATRON_BASES_DE_PRUEBA__` (por ejemplo `incidentes\\_prueba\\_%`).
 3. En PowerShell: `npm install`, `npm run mysql:verificar` y `npm run migrar`.
 
 Los scripts `.sh` requieren bash: en Windows usar WSL2.
@@ -35,7 +35,7 @@ Los scripts `.sh` requieren bash: en Windows usar WSL2.
 | Qdrant | 6333 |
 | n8n | 5678 |
 
-Qdrant y n8n se instalan desde el repositorio `backend-sistema-incidentes` (`npm run infraestructura:instalar`, ver su `docs/instalacionLocal.md`).
+Qdrant y n8n se instalan con `npm run infraestructura:instalar` (ver `docs/instalacionLocal.md`).
 
 ## Problemas frecuentes
 | Sintoma | Causa y solucion |

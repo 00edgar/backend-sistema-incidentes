@@ -10,14 +10,11 @@
 
 | Tipo | Prefijo | Ejemplo |
 |---|---|---|
-| Caso de uso | `casoDeUso` | `casoDeUsoRegistrarIncidente.js` |
-| Puerto de salida | `puerto` | `puertoRepositorioIncidentes.js` |
-| Repositorio MySQL | `repositorio...MySql` | `repositorioIncidentesMySql.js` |
+| Servicio del backend | `servicio` | `servicioIncidentes.js` |
+| Repositorio | `repositorio` | `repositorioIncidentes.js` |
 | Cliente n8n | `clienteN8n` | `clienteN8nAsistenteRag.js` |
-| Controlador | `controlador` | `controladorIncidentes.js` |
 | Rutas | `rutas` | `rutasIncidentes.js` |
-| Esquema de validacion | `esquema` | `esquemaCrearIncidente.js` |
-| Regla de negocio | `regla` | `reglaPuntuacionCalificacion.js` |
+| Fabrica | `fabrica` | `fabricaServicios.js` |
 | Servicio del frontend | `servicio` | `servicioIncidentes.js` |
 | Pagina del frontend | `pagina` | `paginaGestionIncidentes.js` |
 
