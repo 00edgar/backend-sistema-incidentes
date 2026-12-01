@@ -23,8 +23,8 @@ export const esquemaActualizarEstadoIncidente = {
 
 export const esquemaCrearIncidente = {
   body: (datos) => validar(datos, {
-    titulo: texto(),
-    descripcion: texto(),
+    titulo: texto({ maximo: 160 }),
+    descripcion: texto({ maximo: 4000 }),
     idCategoria: entero({ positivo: true }),
     prioridad: opcion(LISTA_PRIORIDADES_INCIDENTE),
     idUsuarioResponsable: entero({ positivo: true }),
@@ -32,7 +32,19 @@ export const esquemaCrearIncidente = {
 };
 
 export const esquemaFiltrosIncidentes = {
-  query: (datos) => validar(datos, {}, { conservarOtros: true }),
+  query: (datos) => validar(datos, {
+    idCategoria: entero({ obligatorio: false, positivo: true }),
+    prioridad: opcion(LISTA_PRIORIDADES_INCIDENTE, { obligatorio: false }),
+    estado: opcion(LISTA_ESTADOS_INCIDENTE, { obligatorio: false }),
+    fechaDesde: fecha(),
+    fechaHasta: fecha(),
+  }, {
+    verificar: ({ fechaDesde, fechaHasta }) => (
+      fechaDesde && fechaHasta && fechaDesde > fechaHasta
+        ? [{ campo: 'fechaDesde', mensaje: 'fechaDesde no puede ser posterior a fechaHasta.' }]
+        : []
+    ),
+  }),
 };
 
 const reglasContenidoArticulo = () => ({

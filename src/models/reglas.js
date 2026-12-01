@@ -1,7 +1,7 @@
 import {
   ESTADOS_ARTICULO, ESTADOS_INCIDENTE, PUNTUACION_MAXIMA, PUNTUACION_MINIMA,
 } from './constantes.js';
-import { ErrorDeValidacion, ErrorNoImplementado } from './errores.js';
+import { ErrorDeValidacion } from './errores.js';
 
 export function validarPuntuacion(puntuacion) {
   if (!Number.isInteger(puntuacion) || puntuacion < PUNTUACION_MINIMA || puntuacion > PUNTUACION_MAXIMA) {
@@ -11,14 +11,14 @@ export function validarPuntuacion(puntuacion) {
 }
 
 export const TRANSICIONES_PERMITIDAS = Object.freeze({
-  [ESTADOS_INCIDENTE.ABIERTO]: [],
-  [ESTADOS_INCIDENTE.EN_PROGRESO]: [],
-  [ESTADOS_INCIDENTE.RESUELTO]: [],
+  [ESTADOS_INCIDENTE.ABIERTO]: [ESTADOS_INCIDENTE.EN_PROGRESO],
+  [ESTADOS_INCIDENTE.EN_PROGRESO]: [ESTADOS_INCIDENTE.ABIERTO, ESTADOS_INCIDENTE.RESUELTO],
+  [ESTADOS_INCIDENTE.RESUELTO]: [ESTADOS_INCIDENTE.EN_PROGRESO, ESTADOS_INCIDENTE.CERRADO],
   [ESTADOS_INCIDENTE.CERRADO]: [],
 });
 
 export function esTransicionPermitida(estadoActual, estadoNuevo) {
-  throw new ErrorNoImplementado('esTransicionPermitida');
+  return (TRANSICIONES_PERMITIDAS[estadoActual] ?? []).includes(estadoNuevo);
 }
 
 export function esArticuloElegibleComoFuente(articulo) {
