@@ -14,7 +14,7 @@ dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });
 const COLECCION_PRUEBA = 'pruebasBusquedaSemantica';
 const entorno = process.env;
 const consultas = JSON.parse(
-  fs.readFileSync(path.resolve(carpetaActual, '../datos/consultasEjemploBusqueda.json'), 'utf8'),
+  fs.readFileSync(path.resolve(carpetaActual, '../../src/commands/busquedaSemantica/consultasEjemploBusqueda.json'), 'utf8'),
 );
 const CAMPOS_RESULTADO = ['idArticulo', 'titulo', 'categoria', 'similitud', 'problema', 'solucion', 'fecha'];
 

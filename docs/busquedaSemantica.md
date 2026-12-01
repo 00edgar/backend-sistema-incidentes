@@ -20,7 +20,7 @@ Flujo `src/commands/n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webh
 n8n lee las variables al arrancar: tras cambiarlas, `npm run infraestructura:detener && npm run infraestructura:iniciar`. Una solicitud puede sobrescribir el umbral con `umbralSimilitud`.
 
 ## Justificacion del umbral
-Se usaron 17 consultas relevantes (una por articulo elegible) y 4 sin relacion, en `pruebas/datos/consultasEjemploBusqueda.json`, contra los 17 articulos activos y verificados indexados en la coleccion `pruebasBusquedaSemantica`.
+Se usaron 17 consultas relevantes (una por articulo elegible) y 4 sin relacion, en `src/commands/busquedaSemantica/consultasEjemploBusqueda.json`, contra los 17 articulos activos y verificados indexados en la coleccion `pruebasBusquedaSemantica`.
 
 | Grupo | Resultado |
 |---|---|

@@ -7,7 +7,7 @@ import { consultarBusquedaSemantica } from './clienteBusquedaSemantica.js';
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 
 function leerConsultas() {
-  const ruta = path.resolve(carpetaActual, '../../../pruebas/datos/consultasEjemploBusqueda.json');
+  const ruta = path.resolve(carpetaActual, './consultasEjemploBusqueda.json');
   return JSON.parse(fs.readFileSync(ruta, 'utf8'));
 }
 
