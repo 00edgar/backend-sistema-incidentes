@@ -6,6 +6,8 @@ Archivos agrupados por responsable. Los que contienen `TODO` o lanzan `ErrorNoIm
 
 | Archivo | Historia ClickUp | RF |
 |---|---|---|
+| `scripts/infraestructuraLocal/` | 1.2 | Transversal |
+| `docs/instalacionLocal.md` | 1.2.3 | Transversal |
 | `docs/arquitectura.md` | 1.3.1 | Transversal |
 | `docs/convenciones.md` | 1.3.1 | Transversal |
 | `docs/decisionesTecnicas.md` | 1.3.1 | Transversal |

@@ -1,15 +1,22 @@
-/**
- * ADAPTADOR DE SALIDA. Llama al webhook del Flujo 1 (indexacion) de n8n desde el servidor.
- *
- * Responsable: Dev1 | Historia ClickUp: 2.1.3 | RF03
- *
- * TODO: Hacer POST JSON a configuracion.n8n.urlWebhookIndexacion con fetch, cabecera de token y AbortController usando n8n.timeoutMilisegundos.
- * TODO: Convertir timeouts y respuestas no 2xx en ErrorServicioExterno.
- * TODO: Mantener el contrato descrito en docs/contratosN8n.md.
- */
-
 import { PuertoIndexadorArticulos } from '../../../aplicacion/puertos/salida/puertoIndexadorArticulos.js';
-import { ErrorNoImplementado } from '../../../dominio/errores/errorNoImplementado.js';
+import { ErrorServicioExterno } from '../../../dominio/errores/errorServicioExterno.js';
+
+const CAMPOS_RESPUESTA = ['indexados', 'actualizados', 'eliminados'];
+
+function esRespuestaDeIndexacionValida(datos) {
+  return datos !== null
+    && typeof datos === 'object'
+    && CAMPOS_RESPUESTA.every((campo) => Number.isInteger(datos[campo]) && datos[campo] >= 0);
+}
+
+async function leerCuerpoJson(respuesta) {
+  const texto = await respuesta.text();
+  try {
+    return JSON.parse(texto);
+  } catch {
+    return null;
+  }
+}
 
 export class ClienteN8nIndexacion extends PuertoIndexadorArticulos {
   constructor({ configuracionN8n }) {
@@ -17,7 +24,38 @@ export class ClienteN8nIndexacion extends PuertoIndexadorArticulos {
     this.configuracionN8n = configuracionN8n;
   }
 
-  async solicitarIndexacion(solicitud) {
-    throw new ErrorNoImplementado('ClienteN8nIndexacion.solicitarIndexacion');
+  async solicitarIndexacion({ modo, idsArticulos }) {
+    const { urlWebhookIndexacion, tokenSecreto, timeoutMilisegundos } = this.configuracionN8n;
+    if (!urlWebhookIndexacion) {
+      throw new ErrorServicioExterno('La direccion del flujo de indexacion no esta configurada');
+    }
+
+    let respuesta;
+    try {
+      respuesta = await fetch(urlWebhookIndexacion, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-token-secreto': tokenSecreto },
+        body: JSON.stringify({ modo, idsArticulos }),
+        signal: AbortSignal.timeout(timeoutMilisegundos),
+      });
+    } catch (error) {
+      const excedioTiempo = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+      throw new ErrorServicioExterno(
+        excedioTiempo ? 'El flujo de indexacion no respondio a tiempo' : 'No se pudo contactar al flujo de indexacion',
+      );
+    }
+
+    const datos = await leerCuerpoJson(respuesta);
+
+    if (!respuesta.ok) {
+      throw new ErrorServicioExterno(datos?.mensaje ?? 'El flujo de indexacion respondio con un error', {
+        codigoHttpOrigen: respuesta.status,
+      });
+    }
+    if (!esRespuestaDeIndexacionValida(datos)) {
+      throw new ErrorServicioExterno('El flujo de indexacion devolvio una respuesta con formato inesperado');
+    }
+
+    return { indexados: datos.indexados, actualizados: datos.actualizados, eliminados: datos.eliminados };
   }
 }
