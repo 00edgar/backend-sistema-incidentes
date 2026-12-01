@@ -85,7 +85,7 @@ export function listaDe(reglaElemento, { obligatorio = false, maximo } = {}) {
     const resultado = [];
     for (let posicion = 0; posicion < valor.length; posicion += 1) {
       const elemento = reglaElemento(valor[posicion], `${campo}.${posicion}`);
-      if (elemento.error) return { error: elemento.error };
+      if (elemento.error) return { error: elemento.error, campo: `${campo}.${posicion}` };
       resultado.push(elemento.valor);
     }
     return { valor: resultado };
@@ -99,7 +99,7 @@ export function validar(datos, reglas, { conservarOtros = false, verificar } = {
   for (const [campo, regla] of Object.entries(reglas)) {
     const resultado = regla(origen[campo], campo);
     if (resultado.error) {
-      detalles.push({ campo, mensaje: resultado.error });
+      detalles.push({ campo: resultado.campo ?? campo, mensaje: resultado.error });
     } else if (resultado.valor !== FALTANTE) {
       limpio[campo] = resultado.valor;
     }
