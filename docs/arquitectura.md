@@ -1,6 +1,6 @@
 # Arquitectura
 
-Hexagonal (puertos y adaptadores). El nucleo (dominio y casos de uso) no conoce Express, MySQL ni n8n: todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
+Hexagonal (puertos y adaptadores). Diagramas finales en `docs/diagramas/`. El nucleo (dominio y casos de uso) no conoce Express, MySQL ni n8n: todo lo externo entra o sale por **puertos** y se implementa en **adaptadores**.
 
 ```mermaid
 flowchart LR
