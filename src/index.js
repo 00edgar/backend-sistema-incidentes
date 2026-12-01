@@ -1,16 +1,10 @@
-/**
- * Punto de entrada: carga configuracion, arma dependencias y levanta el servidor HTTP.
- *
- * Responsable: Dev3 | Historia ClickUp: 1.8.2 | Transversal
- */
-
-import { cargarConfiguracion } from './configuracion/variablesEntorno.js';
-import { construirContenedorDependencias } from './configuracion/contenedorDependencias.js';
-import { crearAplicacion } from './aplicacion.js';
+import { crearAplicacion } from './factories/fabricaAplicacion.js';
+import { crearServicios } from './factories/fabricaServicios.js';
+import { cargarConfiguracion } from './config/variablesEntorno.js';
 
 const configuracion = cargarConfiguracion();
-const { controladores, verificarBaseDatos, cerrarRecursos } = construirContenedorDependencias(configuracion);
-const aplicacion = crearAplicacion({ configuracion, controladores, verificarBaseDatos });
+const { servicios, verificarBaseDatos, cerrarRecursos } = crearServicios(configuracion);
+const aplicacion = crearAplicacion({ configuracion, servicios, verificarBaseDatos });
 
 const servidor = aplicacion.listen(configuracion.puerto, () => {
   console.log(`Backend escuchando en http://localhost:${configuracion.puerto}`);
