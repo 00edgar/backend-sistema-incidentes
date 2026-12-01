@@ -18,7 +18,9 @@
     "infraestructura:importarFlujos": "bash scripts/infraestructuraLocal/importarFlujosN8n.sh",
     "infraestructura:importarCredenciales": "bash scripts/infraestructuraLocal/importarCredencialesN8n.sh",
     "proveedorModeloLocal:iniciar": "node scripts/proveedorModeloLocal/servidorEmbeddingsLocal.js",
-    "proveedorModelo:probarEmbedding": "node scripts/proveedorModelo/probarEmbedding.js"
+    "proveedorModelo:probarEmbedding": "node scripts/proveedorModelo/probarEmbedding.js",
+    "busquedaSemantica:indexarPrueba": "node scripts/busquedaSemantica/indexarColeccionDePrueba.js --coleccion pruebasBusquedaSemantica",
+    "busquedaSemantica:calibrar": "node scripts/busquedaSemantica/calibrarUmbralSimilitud.js --coleccion pruebasBusquedaSemantica"
   },
   "dependencies": {
     "cors": "^2.8.5",
