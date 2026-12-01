@@ -6,14 +6,12 @@
  * TODO: Implementar ejecutar(entrada). Hoy responde 501 (no implementado).
  */
 
-import { ErrorNoImplementado } from '../../../dominio/errores/errorNoImplementado.js';
-
 export class CasoDeUsoObtenerTotalPorPeriodo {
   constructor({ repositorioIndicadores }) {
     this.repositorioIndicadores = repositorioIndicadores;
   }
 
   async ejecutar(entrada) {
-    throw new ErrorNoImplementado('CasoDeUsoObtenerTotalPorPeriodo.ejecutar');
+    return this.repositorioIndicadores.totalPorPeriodo(entrada);
   }
 }

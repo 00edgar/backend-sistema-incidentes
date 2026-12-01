@@ -6,14 +6,12 @@
  * TODO: Implementar ejecutar(entrada). Hoy responde 501 (no implementado).
  */
 
-import { ErrorNoImplementado } from '../../../dominio/errores/errorNoImplementado.js';
-
 export class CasoDeUsoObtenerTendenciaTemporal {
   constructor({ repositorioIndicadores }) {
     this.repositorioIndicadores = repositorioIndicadores;
   }
 
   async ejecutar(entrada) {
-    throw new ErrorNoImplementado('CasoDeUsoObtenerTendenciaTemporal.ejecutar');
+    return this.repositorioIndicadores.tendenciaTemporal(entrada);
   }
 }
