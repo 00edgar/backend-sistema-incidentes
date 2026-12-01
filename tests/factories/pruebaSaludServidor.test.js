@@ -19,15 +19,16 @@ test('GET /api/salud responde ok', async () => {
   }
 });
 
-test('un endpoint sin programar responde 501 (esqueleto)', async () => {
+test('una ruta inexistente responde 404 con el formato de error', async () => {
   const configuracion = cargarConfiguracion({});
   const { servicios } = crearServicios(configuracion);
   const aplicacion = crearAplicacion({ configuracion, servicios });
   const servidor = aplicacion.listen(0);
   try {
     const { port } = servidor.address();
-    const respuesta = await fetch(`http://127.0.0.1:${port}/api/usuarios`);
-    assert.equal(respuesta.status, 501);
+    const respuesta = await fetch(`http://127.0.0.1:${port}/api/ruta-inexistente`);
+    assert.equal(respuesta.status, 404);
+    assert.equal((await respuesta.json()).error.codigo, 'RUTA_NO_ENCONTRADA');
   } finally {
     servidor.close();
   }
