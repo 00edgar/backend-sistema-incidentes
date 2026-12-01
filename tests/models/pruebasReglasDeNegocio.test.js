@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ErrorDeValidacion } from '../../src/models/errores.js';
-import { esArticuloElegibleComoFuente, validarPuntuacion } from '../../src/models/reglas.js';
+import { esArticuloElegibleComoFuente, esTransicionPermitida, validarPuntuacion } from '../../src/models/reglas.js';
 
-test('transiciones de estado de incidente validas e invalidas', { todo: true }, () => {});
+test('transiciones de estado de incidente validas e invalidas', () => {
+  const permitidas = [['Abierto', 'En progreso'], ['En progreso', 'Resuelto'], ['En progreso', 'Abierto'], ['Resuelto', 'Cerrado'], ['Resuelto', 'En progreso']];
+  for (const [desde, hacia] of permitidas) assert.equal(esTransicionPermitida(desde, hacia), true, `${desde} -> ${hacia}`);
+  const prohibidas = [['Abierto', 'Resuelto'], ['Abierto', 'Cerrado'], ['Abierto', 'Abierto'], ['Cerrado', 'Abierto'], ['Cerrado', 'En progreso'], ['Resuelto', 'Abierto'], ['Inexistente', 'Abierto']];
+  for (const [desde, hacia] of prohibidas) assert.equal(esTransicionPermitida(desde, hacia), false, `${desde} -> ${hacia}`);
+});
 test('solo articulos activos y verificados son elegibles como fuente', () => {
   assert.equal(esArticuloElegibleComoFuente({ estado: 'Activo', verificado: true }), true);
   assert.equal(esArticuloElegibleComoFuente({ estado: 'Activo', verificado: false }), false);

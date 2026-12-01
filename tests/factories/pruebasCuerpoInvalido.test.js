@@ -46,9 +46,9 @@ test('un identificador no numerico responde 400', async () => {
   assert.equal(datos.error.detalles[0].campo, 'idIncidente');
 });
 
-test('una ruta valida sin programar responde 501', async () => {
+test('una solicitud valida sin base de datos disponible responde 503', async () => {
   const cuerpo = JSON.stringify({ titulo: 'a', descripcion: 'b', idCategoria: 1, prioridad: 'Alta', idUsuarioResponsable: 1 });
   const { estado, datos } = await enviar('/incidentes', { cuerpo });
-  assert.equal(estado, 501);
-  assert.equal(datos.error.codigo, 'NO_IMPLEMENTADO');
+  assert.equal(estado, 503);
+  assert.equal(datos.error.codigo, 'BASE_DE_DATOS_NO_DISPONIBLE');
 });
