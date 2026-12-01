@@ -1,6 +1,6 @@
 # Busqueda semantica con umbral configurable (2.2, RF04)
 
-Flujo `n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webhook/busqueda-semantica`. Recibe la descripcion de un incidente, genera su embedding y devuelve de 3 a 5 articulos parecidos con similitud y metadatos. Contrato en `docs/contratosN8n.md`. La coleccion la llena el flujo de indexacion (`docs/indexacionArticulos.md`).
+Flujo `src/commands/n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webhook/busqueda-semantica`. Recibe la descripcion de un incidente, genera su embedding y devuelve de 3 a 5 articulos parecidos con similitud y metadatos. Contrato en `docs/contratosN8n.md`. La coleccion la llena el flujo de indexacion (`docs/indexacionArticulos.md`).
 
 ## Pasos del flujo
 1. Valida token (`x-token-secreto`), descripcion, umbral, limite y coleccion.
@@ -20,7 +20,7 @@ Flujo `n8n/flujos/flujoBusquedaSemantica.json`, webhook `POST /webhook/busqueda-
 n8n lee las variables al arrancar: tras cambiarlas, `npm run infraestructura:detener && npm run infraestructura:iniciar`. Una solicitud puede sobrescribir el umbral con `umbralSimilitud`.
 
 ## Justificacion del umbral
-Se usaron 17 consultas relevantes (una por articulo elegible) y 4 sin relacion, en `pruebas/datos/consultasEjemploBusqueda.json`, contra los 17 articulos activos y verificados indexados en la coleccion `pruebasBusquedaSemantica`.
+Se usaron 17 consultas relevantes (una por articulo elegible) y 4 sin relacion, en `src/commands/busquedaSemantica/consultasEjemploBusqueda.json`, contra los 17 articulos activos y verificados indexados en la coleccion `pruebasBusquedaSemantica`.
 
 | Grupo | Resultado |
 |---|---|
@@ -43,7 +43,7 @@ Los numeros se midieron con el proveedor local de embeddings (`npm run proveedor
 
 ## Recalibrar con otro proveedor
 1. Configurar `PROVEEDOR_MODELO_*` en `.env` y arrancar los servicios.
-2. Cargar los articulos de ejemplo (repositorio de base de datos) y publicar los flujos: `npm run infraestructura:importarFlujos`, reiniciar n8n.
+2. Cargar los articulos de ejemplo (`npm run articulos:cargar`) y publicar los flujos: `npm run infraestructura:importarFlujos`, reiniciar n8n.
 3. `npm run busquedaSemantica:indexarPrueba`: indexa los articulos elegibles en `pruebasBusquedaSemantica` con el flujo de indexacion; nunca escribe en `QDRANT_COLECCION`.
 4. `npm run busquedaSemantica:calibrar`: imprime la similitud de cada consulta y el umbral sugerido. Si los grupos se traslapan lo indica.
 5. Fijar el valor en `UMBRAL_SIMILITUD` y reiniciar n8n.
