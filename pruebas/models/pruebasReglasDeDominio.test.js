@@ -6,8 +6,8 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ErrorDeValidacion } from '../src/dominio/errores/errorDeValidacion.js';
-import { validarPuntuacion } from '../src/dominio/reglas/reglaPuntuacionCalificacion.js';
+import { ErrorDeValidacion } from '../../src/models/errores.js';
+import { validarPuntuacion } from '../../src/models/reglas.js';
 
 test('transiciones de estado de incidente validas e invalidas', { todo: true }, () => {});
 test('solo articulos activos y verificados son elegibles como fuente', { todo: true }, () => {});

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { after, test } from 'node:test';
-import { crearAplicacion } from '../src/aplicacion.js';
-import { construirContenedorDependencias } from '../src/configuracion/contenedorDependencias.js';
-import { cargarConfiguracion } from '../src/configuracion/variablesEntorno.js';
+import { crearAplicacion } from '../../src/factories/fabricaAplicacion.js';
+import { crearServicios } from '../../src/factories/fabricaServicios.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
 
 const solicitudesAlFlujo = [];
 const servidorN8nFalso = http.createServer((req, res) => {
@@ -19,8 +19,8 @@ await new Promise((resolver) => servidorN8nFalso.listen(0, '127.0.0.1', resolver
 
 function levantarBackend(urlWebhookIndexacion) {
   const configuracion = cargarConfiguracion({ N8N_URL_WEBHOOK_INDEXACION: urlWebhookIndexacion, N8N_TOKEN_SECRETO: 'secreto', N8N_TIMEOUT_MILISEGUNDOS: '1000' });
-  const { controladores } = construirContenedorDependencias(configuracion);
-  const servidor = crearAplicacion({ configuracion, controladores }).listen(0);
+  const { servicios } = crearServicios(configuracion);
+  const servidor = crearAplicacion({ configuracion, servicios }).listen(0);
   return { servidor, url: `http://127.0.0.1:${servidor.address().port}/api/articulos/indexacion` };
 }
 

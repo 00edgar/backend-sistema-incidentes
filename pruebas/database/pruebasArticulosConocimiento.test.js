@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
-import { ejecutarArchivoSql } from '../scripts/ejecutarScriptSql.js';
-import { raizRepositorio } from '../scripts/comun/configuracionConexion.js';
-import { prepararBaseDatosDePrueba } from './ayudantes/baseDatosDePrueba.js';
+import { ejecutarArchivoSql } from '../../src/commands/ejecutarScriptSql.js';
+import { raizRepositorio } from '../../src/database/configuracionConexion.js';
+import { prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePruebaModelo.js';
 
-const rutaSemilla = path.join(raizRepositorio, 'seeds', 'datosArticulosConocimiento.sql');
-const rutaVerificacion = path.join(raizRepositorio, 'verificacion', 'verificarArticulosConocimiento.sql');
+const rutaSemilla = path.join(raizRepositorio, 'src/database/seeds', 'datosArticulosConocimiento.sql');
+const rutaVerificacion = path.join(raizRepositorio, 'src/database/verificacion', 'verificarArticulosConocimiento.sql');
 
 describe('articulos de conocimiento en MySQL real', () => {
   let entorno;

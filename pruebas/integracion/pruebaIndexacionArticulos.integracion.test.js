@@ -3,7 +3,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import { cargarConfiguracion } from '../../src/configuracion/variablesEntorno.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
 import mysql from 'mysql2/promise';
 
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));

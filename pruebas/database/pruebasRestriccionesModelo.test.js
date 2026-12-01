@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
-import { prepararBaseDatosDePrueba } from './ayudantes/baseDatosDePrueba.js';
+import { prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePruebaModelo.js';
 
 const CODIGO_DUPLICADO = 'ER_DUP_ENTRY';
 const CODIGO_FK_HIJO = 'ER_NO_REFERENCED_ROW_2';

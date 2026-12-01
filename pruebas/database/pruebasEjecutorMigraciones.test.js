@@ -9,8 +9,8 @@ import {
   consultarEstadoMigraciones,
   ErrorMigracion,
   leerMigracionesDeCarpeta,
-} from '../scripts/migraciones/ejecutorMigraciones.js';
-import { carpetaMigraciones, prepararBaseDatosDePrueba } from './ayudantes/baseDatosDePrueba.js';
+} from '../../src/database/ejecutorMigraciones.js';
+import { carpetaMigraciones, prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePruebaModelo.js';
 
 describe('lectura de migraciones sin base de datos', () => {
   test('el checksum ignora la diferencia entre saltos de linea de Windows y Linux', () => {

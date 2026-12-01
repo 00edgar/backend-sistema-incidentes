@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { after, test } from 'node:test';
-import { ClienteN8nIndexacion } from '../src/adaptadores/salida/orquestadorN8n/clienteN8nIndexacion.js';
-import { ErrorServicioExterno } from '../src/dominio/errores/errorServicioExterno.js';
+import { ClienteN8nIndexacion } from '../../src/services/clienteN8nIndexacion.js';
+import { ErrorServicioExterno } from '../../src/models/errores.js';
 
 const solicitudesRecibidas = [];
 let comportamiento = () => ({ codigo: 200, cuerpo: { indexados: 2, actualizados: 1, eliminados: 0 } });

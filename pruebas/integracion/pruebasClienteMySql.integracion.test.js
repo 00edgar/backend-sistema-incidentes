@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
-import { crearClienteMySql } from '../../src/configuracion/clienteMySql.js';
-import { ErrorBaseDatosNoDisponible } from '../../src/dominio/errores/errorBaseDatosNoDisponible.js';
-import { ErrorConflictoDeDatos } from '../../src/dominio/errores/errorConflictoDeDatos.js';
-import { ErrorIntegridadDeDatos } from '../../src/dominio/errores/errorIntegridadDeDatos.js';
-import { esquemaDePrueba, prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePrueba.js';
+import { crearClienteMySql } from '../../src/database/clienteMySql.js';
+import { ErrorBaseDatosNoDisponible } from '../../src/models/errores.js';
+import { ErrorConflictoDeDatos } from '../../src/models/errores.js';
+import { ErrorIntegridadDeDatos } from '../../src/models/errores.js';
+import { esquemaDePrueba, prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePruebaApi.js';
 
 describe('cliente MySql contra MySQL real', () => {
   let entorno;

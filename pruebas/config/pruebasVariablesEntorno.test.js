@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { cargarConfiguracion } from '../src/configuracion/variablesEntorno.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
 
 describe('configuracion de MySQL desde variables de entorno', () => {
   test('aplica valores por defecto sin variables', () => {

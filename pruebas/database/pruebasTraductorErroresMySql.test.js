@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { traducirErrorBaseDatos } from '../src/adaptadores/salida/persistencia/mysql/traductorErroresMySql.js';
-import { ErrorBaseDatosNoDisponible } from '../src/dominio/errores/errorBaseDatosNoDisponible.js';
-import { ErrorConflictoDeDatos } from '../src/dominio/errores/errorConflictoDeDatos.js';
-import { ErrorIntegridadDeDatos } from '../src/dominio/errores/errorIntegridadDeDatos.js';
-import { ErrorNoEncontrado } from '../src/dominio/errores/errorNoEncontrado.js';
+import { traducirErrorBaseDatos } from '../../src/database/traductorErroresMySql.js';
+import { ErrorBaseDatosNoDisponible } from '../../src/models/errores.js';
+import { ErrorConflictoDeDatos } from '../../src/models/errores.js';
+import { ErrorIntegridadDeDatos } from '../../src/models/errores.js';
+import { ErrorNoEncontrado } from '../../src/models/errores.js';
 
 function errorConCodigo(codigo) {
   const error = new Error(`falla ${codigo} con detalle interno SELECT * FROM usuarios`);

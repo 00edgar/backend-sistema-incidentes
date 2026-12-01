@@ -6,14 +6,14 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cargarConfiguracion } from '../src/configuracion/variablesEntorno.js';
-import { construirContenedorDependencias } from '../src/configuracion/contenedorDependencias.js';
-import { crearAplicacion } from '../src/aplicacion.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
+import { crearServicios } from '../../src/factories/fabricaServicios.js';
+import { crearAplicacion } from '../../src/factories/fabricaAplicacion.js';
 
 test('GET /api/salud responde ok', async () => {
   const configuracion = cargarConfiguracion({});
-  const { controladores } = construirContenedorDependencias(configuracion);
-  const aplicacion = crearAplicacion({ configuracion, controladores });
+  const { servicios } = crearServicios(configuracion);
+  const aplicacion = crearAplicacion({ configuracion, servicios });
   const servidor = aplicacion.listen(0);
   try {
     const { port } = servidor.address();
@@ -27,8 +27,8 @@ test('GET /api/salud responde ok', async () => {
 
 test('un endpoint sin programar responde 501 (esqueleto)', async () => {
   const configuracion = cargarConfiguracion({});
-  const { controladores } = construirContenedorDependencias(configuracion);
-  const aplicacion = crearAplicacion({ configuracion, controladores });
+  const { servicios } = crearServicios(configuracion);
+  const aplicacion = crearAplicacion({ configuracion, servicios });
   const servidor = aplicacion.listen(0);
   try {
     const { port } = servidor.address();

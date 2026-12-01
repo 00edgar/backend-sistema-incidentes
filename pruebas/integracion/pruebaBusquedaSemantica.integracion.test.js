@@ -4,9 +4,9 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import { calibrarUmbralSimilitud } from '../../scripts/busquedaSemantica/calibrarUmbralSimilitud.js';
-import { consultarBusquedaSemantica } from '../../scripts/busquedaSemantica/clienteBusquedaSemantica.js';
-import { indexarColeccionDePrueba } from '../../scripts/busquedaSemantica/indexarColeccionDePrueba.js';
+import { calibrarUmbralSimilitud } from '../../src/commands/busquedaSemantica/calibrarUmbralSimilitud.js';
+import { consultarBusquedaSemantica } from '../../src/commands/busquedaSemantica/clienteBusquedaSemantica.js';
+import { indexarColeccionDePrueba } from '../../src/commands/busquedaSemantica/indexarColeccionDePrueba.js';
 
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(carpetaActual, '../../.env') });

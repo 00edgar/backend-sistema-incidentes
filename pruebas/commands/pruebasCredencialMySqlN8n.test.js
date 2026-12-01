@@ -4,7 +4,7 @@ import {
   IDENTIFICADOR_CREDENCIAL_MYSQL,
   NOMBRE_CREDENCIAL_MYSQL,
   armarCredencialMySql,
-} from '../scripts/infraestructuraLocal/armarCredencialMySqlN8n.js';
+} from '../../src/commands/infraestructuraLocal/armarCredencialMySqlN8n.js';
 
 const ENTORNO = {
   MYSQL_HOST: 'localhost',

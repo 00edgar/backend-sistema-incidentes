@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import mysql from 'mysql2/promise';
-import { cargarConfiguracion } from '../../src/configuracion/variablesEntorno.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
 
 export async function prepararBaseDatosDePrueba(sentenciasDeEsquema = []) {
   const configuracion = cargarConfiguracion(process.env).baseDatos;

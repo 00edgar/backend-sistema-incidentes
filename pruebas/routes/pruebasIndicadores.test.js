@@ -1,17 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import express from 'express';
-import { ControladorIndicadores } from '../src/adaptadores/entrada/http/controladores/controladorIndicadores.js';
-import { manejadorErrores, rutaNoEncontrada } from '../src/adaptadores/entrada/http/middlewares/manejadorErrores.js';
-import { crearRutasIndicadores } from '../src/adaptadores/entrada/http/rutas/rutasIndicadores.js';
-import { CasoDeUsoObtenerCategoriaMasRecurrente } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerCategoriaMasRecurrente.js';
-import { CasoDeUsoObtenerDistribucionPorCategoria } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerDistribucionPorCategoria.js';
-import { CasoDeUsoObtenerDistribucionPorPrioridad } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerDistribucionPorPrioridad.js';
-import { CasoDeUsoObtenerTasaResolucion } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTasaResolucion.js';
-import { CasoDeUsoObtenerTendenciaTemporal } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTendenciaTemporal.js';
-import { CasoDeUsoObtenerTiempoPromedioResolucion } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTiempoPromedioResolucion.js';
-import { CasoDeUsoObtenerTotalPorPeriodo } from '../src/aplicacion/casosDeUso/indicadores/casoDeUsoObtenerTotalPorPeriodo.js';
-import { RepositorioIndicadoresMySql } from '../src/adaptadores/salida/persistencia/mysql/repositorioIndicadoresMySql.js';
+import { manejadorErrores, rutaNoEncontrada } from '../../src/utils/manejadorErrores.js';
+import { crearRutasIndicadores } from '../../src/routes/rutasIndicadores.js';
+import { RepositorioIndicadores } from '../../src/repositories/repositorioIndicadores.js';
+import { ServicioIndicadores } from '../../src/services/servicioIndicadores.js';
 
 const rutasIndicadores = [
   '/indicadores/total-por-periodo',
@@ -72,19 +65,11 @@ const clienteMySql = {
   },
 };
 
-const repositorioIndicadores = new RepositorioIndicadoresMySql({ clienteMySql });
-const controladorIndicadores = new ControladorIndicadores({
-  obtenerTotalPorPeriodo: new CasoDeUsoObtenerTotalPorPeriodo({ repositorioIndicadores }),
-  obtenerDistribucionPorCategoria: new CasoDeUsoObtenerDistribucionPorCategoria({ repositorioIndicadores }),
-  obtenerTendenciaTemporal: new CasoDeUsoObtenerTendenciaTemporal({ repositorioIndicadores }),
-  obtenerTasaResolucion: new CasoDeUsoObtenerTasaResolucion({ repositorioIndicadores }),
-  obtenerTiempoPromedioResolucion: new CasoDeUsoObtenerTiempoPromedioResolucion({ repositorioIndicadores }),
-  obtenerCategoriaMasRecurrente: new CasoDeUsoObtenerCategoriaMasRecurrente({ repositorioIndicadores }),
-  obtenerDistribucionPorPrioridad: new CasoDeUsoObtenerDistribucionPorPrioridad({ repositorioIndicadores }),
-});
+const repositorioIndicadores = new RepositorioIndicadores({ clienteMySql });
+const servicioIndicadores = new ServicioIndicadores({ repositorioIndicadores });
 
 const aplicacion = express();
-aplicacion.use(crearRutasIndicadores({ controladorIndicadores }));
+aplicacion.use(crearRutasIndicadores({ servicioIndicadores }));
 aplicacion.use(rutaNoEncontrada);
 aplicacion.use(manejadorErrores);
 

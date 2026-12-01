@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
-const carpetaMigraciones = new URL('../migraciones/', import.meta.url);
-const archivoDiagrama = new URL('../docs/diagramas/diagramaEntidadRelacion.mmd', import.meta.url);
+const carpetaMigraciones = new URL('../../src/database/migraciones/', import.meta.url);
+const archivoDiagrama = new URL('../../docs/baseDatos/diagramas/diagramaEntidadRelacion.mmd', import.meta.url);
 const palabrasReservadasDeRestriccion = new Set(['CONSTRAINT', 'INDEX', 'PRIMARY', 'UNIQUE', 'KEY', 'FOREIGN']);
 
 function leerTablasDeMigraciones() {

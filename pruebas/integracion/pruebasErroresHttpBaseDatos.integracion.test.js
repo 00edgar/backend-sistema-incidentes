@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import express from 'express';
-import { manejadorErrores, rutaNoEncontrada } from '../../src/adaptadores/entrada/http/middlewares/manejadorErrores.js';
-import { crearAplicacion } from '../../src/aplicacion.js';
-import { cargarConfiguracion } from '../../src/configuracion/variablesEntorno.js';
-import { construirContenedorDependencias } from '../../src/configuracion/contenedorDependencias.js';
-import { crearClienteMySql } from '../../src/configuracion/clienteMySql.js';
-import { esquemaDePrueba, prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePrueba.js';
+import { manejadorErrores, rutaNoEncontrada } from '../../src/utils/manejadorErrores.js';
+import { crearAplicacion } from '../../src/factories/fabricaAplicacion.js';
+import { cargarConfiguracion } from '../../src/config/variablesEntorno.js';
+import { crearServicios } from '../../src/factories/fabricaServicios.js';
+import { crearClienteMySql } from '../../src/database/clienteMySql.js';
+import { esquemaDePrueba, prepararBaseDatosDePrueba } from '../ayudantes/baseDatosDePruebaApi.js';
 
 async function levantar(aplicacion) {
   const servidor = await new Promise((resolver) => {
@@ -101,8 +101,8 @@ describe('errores de base de datos convertidos en respuestas HTTP', () => {
 describe('verificacion de la base de datos en la aplicacion real', () => {
   async function arrancar(variables) {
     const configuracion = cargarConfiguracion(variables);
-    const { controladores, verificarBaseDatos, cerrarRecursos } = construirContenedorDependencias(configuracion);
-    const aplicacion = crearAplicacion({ configuracion, controladores, verificarBaseDatos });
+    const { servicios, verificarBaseDatos, cerrarRecursos } = crearServicios(configuracion);
+    const aplicacion = crearAplicacion({ configuracion, servicios, verificarBaseDatos });
     const { servidor, url } = await levantar(aplicacion);
     return { url, async detener() { servidor.close(); await cerrarRecursos(); } };
   }

@@ -1,16 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import express from 'express';
-import { ControladorCalificaciones } from '../src/adaptadores/entrada/http/controladores/controladorCalificaciones.js';
-import { ControladorHistorialAsistencias } from '../src/adaptadores/entrada/http/controladores/controladorHistorialAsistencias.js';
-import { manejadorErrores, rutaNoEncontrada } from '../src/adaptadores/entrada/http/middlewares/manejadorErrores.js';
-import { crearRutasCalificaciones } from '../src/adaptadores/entrada/http/rutas/rutasCalificaciones.js';
-import { crearRutasHistorialAsistencias } from '../src/adaptadores/entrada/http/rutas/rutasHistorialAsistencias.js';
-import { RepositorioCalificacionesMySql } from '../src/adaptadores/salida/persistencia/mysql/repositorioCalificacionesMySql.js';
-import { RepositorioConsultasAsistenteMySql } from '../src/adaptadores/salida/persistencia/mysql/repositorioConsultasAsistenteMySql.js';
-import { RepositorioIncidentesMySql } from '../src/adaptadores/salida/persistencia/mysql/repositorioIncidentesMySql.js';
-import { CasoDeUsoCalificarRespuestaAsistente } from '../src/aplicacion/casosDeUso/asistenteInteligente/casoDeUsoCalificarRespuestaAsistente.js';
-import { CasoDeUsoObtenerHistorialAsistencias } from '../src/aplicacion/casosDeUso/asistenteInteligente/casoDeUsoObtenerHistorialAsistencias.js';
+import { manejadorErrores, rutaNoEncontrada } from '../../src/utils/manejadorErrores.js';
+import { RepositorioCalificaciones } from '../../src/repositories/repositorioCalificaciones.js';
+import { RepositorioConsultasAsistente } from '../../src/repositories/repositorioConsultasAsistente.js';
+import { RepositorioIncidentes } from '../../src/repositories/repositorioIncidentes.js';
+import { crearRutasAsistente } from '../../src/routes/rutasAsistente.js';
+import { ServicioAsistente } from '../../src/services/servicioAsistente.js';
 
 const incidentesExistentes = new Set([1]);
 const respuestasExistentes = new Set([101, 102, 103, 104, 105, 201]);
@@ -76,20 +72,14 @@ const clienteMySql = {
   },
 };
 
-const repositorioIncidentes = new RepositorioIncidentesMySql({ clienteMySql });
-const repositorioConsultasAsistente = new RepositorioConsultasAsistenteMySql({ clienteMySql });
-const repositorioCalificaciones = new RepositorioCalificacionesMySql({ clienteMySql });
-const controladorHistorialAsistencias = new ControladorHistorialAsistencias({
-  obtenerHistorialAsistencias: new CasoDeUsoObtenerHistorialAsistencias({ repositorioIncidentes, repositorioConsultasAsistente }),
-});
-const controladorCalificaciones = new ControladorCalificaciones({
-  calificarRespuestaAsistente: new CasoDeUsoCalificarRespuestaAsistente({ repositorioCalificaciones }),
-});
+const repositorioIncidentes = new RepositorioIncidentes({ clienteMySql });
+const repositorioConsultasAsistente = new RepositorioConsultasAsistente({ clienteMySql });
+const repositorioCalificaciones = new RepositorioCalificaciones({ clienteMySql });
+const servicioAsistente = new ServicioAsistente({ repositorioIncidentes, repositorioConsultasAsistente, repositorioCalificaciones });
 
 const aplicacion = express();
 aplicacion.use(express.json());
-aplicacion.use('/api', crearRutasHistorialAsistencias({ controladorHistorialAsistencias }));
-aplicacion.use('/api', crearRutasCalificaciones({ controladorCalificaciones }));
+aplicacion.use('/api', crearRutasAsistente({ servicioAsistente }));
 aplicacion.use(rutaNoEncontrada);
 aplicacion.use(manejadorErrores);
 

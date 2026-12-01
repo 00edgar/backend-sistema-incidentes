@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
-import { aplicarMigraciones } from '../../scripts/migraciones/ejecutorMigraciones.js';
-import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from '../../scripts/comun/configuracionConexion.js';
+import { aplicarMigraciones } from '../../src/database/ejecutorMigraciones.js';
+import { abrirConexion, cargarVariablesDesdeArchivoEnv, leerConfiguracionConexion, raizRepositorio } from '../../src/database/configuracionConexion.js';
 
-export const carpetaMigraciones = path.join(raizRepositorio, 'migraciones');
+export const carpetaMigraciones = path.join(raizRepositorio, 'src/database/migraciones');
 
 export async function prepararBaseDatosDePrueba({ aplicarModelo = true } = {}) {
   cargarVariablesDesdeArchivoEnv();
