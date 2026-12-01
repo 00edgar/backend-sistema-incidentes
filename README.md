@@ -10,13 +10,12 @@ src/models/         constantes, errores y reglas
 src/database/       cliente MySQL, migraciones, seeds, verificacion y analitica
 src/repositories/   SQL parametrizado por tema
 src/services/       un servicio por tema y clientes de n8n
-src/routes/         ruta, validacion y respuesta por tema
-src/factories/      armado de repositorios, servicios y aplicacion
+src/factories/      armado de repositorios, servicios, rutas por tema, aplicacion y servidor
 src/utils/          validador, esquemas y manejador de errores
-src/commands/       scripts de npm: migrar, MySQL local, Qdrant, n8n y busqueda semantica
-n8n/flujos/         workflows exportados
-pruebas/            pruebas con la misma estructura de src (node:test)
+src/commands/       scripts de npm: migrar, MySQL local, Qdrant, n8n (con sus flujos) y busqueda semantica
+tests/              pruebas con la misma estructura de src (node:test)
 docs/               arquitectura, convenciones, decisiones, contratos n8n y base de datos
+.env.example        variables de entorno de ejemplo
 ```
 
 ## Puesta en marcha

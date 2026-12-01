@@ -3,7 +3,7 @@
 | Id | Decision | Motivo |
 |---|---|---|
 | D01 | Dos repositorios: backend (con la base de datos) y frontend | Una sola instalacion para el servidor y su esquema |
-| D02 | Capas simples: routes, services, repositories | Estructura corta y facil de seguir para todo el equipo |
+| D02 | Capas simples: factories (rutas), services, repositories | Estructura corta y facil de seguir para todo el equipo |
 | D03 | MySQL 8 con `mysql2` y SQL parametrizado, sin ORM | Control total del SQL y de las restricciones CHECK, que exigen 8.0.16 o superior |
 | D04 | Migraciones SQL versionadas en `src/database/migraciones`, con checksum | Cambios de esquema reproducibles y auditables |
 | D05 | n8n orquesta la indexacion y el asistente RAG | El backend no conoce el proveedor de modelos ni Qdrant |

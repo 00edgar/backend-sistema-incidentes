@@ -13,7 +13,7 @@
 | Servicio del backend | `servicio` | `servicioIncidentes.js` |
 | Repositorio | `repositorio` | `repositorioIncidentes.js` |
 | Cliente n8n | `clienteN8n` | `clienteN8nAsistenteRag.js` |
-| Rutas | `rutas` | `rutasIncidentes.js` |
+| Rutas | `fabricaRutas` | `fabricaRutasIncidentes.js` |
 | Fabrica | `fabrica` | `fabricaServicios.js` |
 | Servicio del frontend | `servicio` | `servicioIncidentes.js` |
 | Pagina del frontend | `pagina` | `paginaGestionIncidentes.js` |

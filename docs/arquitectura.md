@@ -4,7 +4,7 @@ Backend en capas simples. Cada capa tiene una carpeta en `src/` y solo llama a l
 
 ```mermaid
 flowchart LR
-  FE["Frontend HTML/CSS/JS"] --> R["routes: ruta, validacion y respuesta"]
+  FE["Frontend HTML/CSS/JS"] --> R["factories: rutas por tema"]
   R --> S["services: logica de cada tema"]
   S --> REP["repositories: SQL parametrizado"]
   S --> N8N["services: clientes de n8n"]
@@ -21,31 +21,30 @@ flowchart LR
 | `database/` | Cliente MySQL, traductor de errores, ejecutor de migraciones, migraciones, datos iniciales, verificaciones y consultas analiticas |
 | `repositories/` | Un repositorio por tabla o grupo de tablas, con SQL parametrizado |
 | `services/` | Un servicio por tema (incidentes, catalogos, articulos, asistente, indicadores) y los clientes de n8n |
-| `routes/` | Un archivo por tema que une ruta, validacion y respuesta HTTP |
-| `factories/` | Armado de repositorios, servicios y aplicacion Express |
-| `utils/` | Validador propio, esquemas de entrada y manejador de errores |
-| `commands/` | Scripts ejecutables con `npm run`: migraciones, datos iniciales, MySQL local, Qdrant, n8n y busqueda semantica |
+| `factories/` | Armado de repositorios, servicios, rutas por tema (`fabricaRutas<Tema>.js`), aplicacion Express y servidor |
+| `utils/` | Validador propio, esquemas y manejador de errores |
+| `commands/` | Scripts ejecutables con `npm run`: migraciones, datos iniciales, MySQL local, Qdrant, n8n con sus flujos y busqueda semantica |
 
-Las pruebas viven en `pruebas/` con las mismas carpetas que `src/`.
+Las pruebas viven en `tests/` con las mismas carpetas que `src/`. La base de datos se gestiona completa desde este repositorio (`src/database` y `src/commands`).
 
 ## Flujo de una peticion
-`Ruta -> validarSolicitud -> Servicio -> Repositorio o cliente de n8n`
+`Fabrica de rutas -> validarSolicitud -> Servicio -> Repositorio o cliente de n8n`
 
 ## Reglas
-1. Las rutas no tienen logica de negocio: validan, llaman al servicio y responden.
+1. Las fabricas de rutas no tienen logica de negocio: validan, llaman al servicio y responden.
 2. Los servicios no escriben SQL ni conocen Express.
 3. Los repositorios no conocen HTTP.
-4. Solo `factories/` conoce todas las piezas.
+4. Solo `factories/` conoce todas las piezas y `index.js` solo arranca el servidor.
 5. El frontend solo llama al backend. n8n y Qdrant no se llaman desde el frontend, y el backend solo llama a Qdrant a traves de n8n.
 
 ## Como agregar una funcionalidad
 1. Constante o regla en `models/`, si aplica.
 2. Metodo en el repositorio.
 3. Metodo en el servicio del tema.
-4. Validacion en `utils/esquemas.js` y ruta en `routes/`.
-5. Si es un tema nuevo, registrar repositorio y servicio en `factories/` y la ruta en `factories/fabricaAplicacion.js`.
+4. Validacion en `utils/esquemas.js` y rutas en `factories/fabricaRutas<Tema>.js`.
+5. Si es un tema nuevo, registrar repositorio y servicio en `factories/` y la fabrica de rutas en `factories/fabricaAplicacion.js`.
 
-## Validacion de entrada
+## Validacion de datos
 `utils/validador.js` ofrece `validar(datos, reglas)` con las reglas `entero`, `texto`, `opcion`, `fecha` y `listaDe`. Convierte textos numericos, recorta espacios, descarta campos desconocidos y responde `400` con un detalle `{ campo, mensaje }` por cada campo invalido.
 
 ## Errores del API
