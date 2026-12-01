@@ -1,13 +1,373 @@
 {
+  "id": "asistenciaRag",
   "name": "Flujo 2 - Asistencia RAG",
-  "nodes": [],
-  "connections": {},
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "asistencia-rag",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook asistente",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "c4a8e2b6-5d17-4f93-a0c1-8b6e3d7f2a54"
+    },
+    {
+      "parameters": {
+        "jsCode": "const solicitud = $input.first().json;\nconst cabeceras = solicitud.headers ?? {};\nconst cuerpo = solicitud.body;\nconst tokenEsperado = $env.N8N_TOKEN_SECRETO ?? '';\nconst LONGITUD_MAXIMA_DESCRIPCION = 4000;\n\nfunction rechazar(codigoHttp, respuesta) {\n  return [{ json: { valida: false, codigoHttp, respuesta } }];\n}\n\nfunction numeroDeEntorno(nombre, valorPorDefecto) {\n  const valor = Number($env[nombre] ?? valorPorDefecto);\n  return Number.isFinite(valor) ? valor : valorPorDefecto;\n}\n\nif (!tokenEsperado || cabeceras['x-token-secreto'] !== tokenEsperado) {\n  return rechazar(401, { estado: 'Error', mensaje: 'Token no autorizado' });\n}\n\nif (cuerpo === null || typeof cuerpo !== 'object' || Array.isArray(cuerpo)) {\n  return rechazar(400, {\n    estado: 'Error',\n    mensaje: 'Solicitud invalida',\n    errores: [{ campo: 'cuerpo', mensaje: 'El cuerpo debe ser un objeto JSON' }],\n  });\n}\n\nconst limiteMinimo = numeroDeEntorno('LIMITE_MINIMO_FUENTES', 3);\nconst limiteMaximo = numeroDeEntorno('LIMITE_MAXIMO_FUENTES', 5);\nconst esEnteroPositivo = (valor) => typeof valor === 'number' && Number.isInteger(valor) && valor > 0;\nconst estaAusente = (valor) => valor === undefined || valor === null;\nconst errores = [];\n\nif (!esEnteroPositivo(cuerpo.idConsulta)) {\n  errores.push({ campo: 'idConsulta', mensaje: 'idConsulta debe ser un entero positivo' });\n}\nif (!esEnteroPositivo(cuerpo.idIncidente)) {\n  errores.push({ campo: 'idIncidente', mensaje: 'idIncidente debe ser un entero positivo' });\n}\n\nconst descripcion = typeof cuerpo.descripcion === 'string' ? cuerpo.descripcion.trim() : '';\nif (!descripcion) {\n  errores.push({ campo: 'descripcion', mensaje: 'La descripcion no puede estar vacia' });\n} else if (descripcion.length > LONGITUD_MAXIMA_DESCRIPCION) {\n  errores.push({ campo: 'descripcion', mensaje: `La descripcion no puede superar ${LONGITUD_MAXIMA_DESCRIPCION} caracteres` });\n}\n\nconst umbral = estaAusente(cuerpo.umbralSimilitud) ? numeroDeEntorno('UMBRAL_SIMILITUD', 0.6) : cuerpo.umbralSimilitud;\nif (typeof umbral !== 'number' || !Number.isFinite(umbral) || umbral < 0 || umbral > 1) {\n  errores.push({ campo: 'umbralSimilitud', mensaje: 'umbralSimilitud debe ser un numero entre 0 y 1' });\n}\n\nconst limite = estaAusente(cuerpo.limiteResultados) ? limiteMaximo : cuerpo.limiteResultados;\nif (!Number.isInteger(limite) || limite < limiteMinimo || limite > limiteMaximo) {\n  errores.push({ campo: 'limiteResultados', mensaje: `limiteResultados debe ser un entero entre ${limiteMinimo} y ${limiteMaximo}` });\n}\n\nconst coleccion = estaAusente(cuerpo.coleccion) ? ($env.QDRANT_COLECCION ?? 'articulosConocimiento') : cuerpo.coleccion;\nif (typeof coleccion !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(coleccion)) {\n  errores.push({ campo: 'coleccion', mensaje: 'coleccion tiene un nombre no valido' });\n}\n\nif (errores.length > 0) {\n  return rechazar(400, { estado: 'Error', mensaje: 'Solicitud invalida', errores });\n}\n\nreturn [{\n  json: {\n    valida: true,\n    idConsulta: cuerpo.idConsulta,\n    idIncidente: cuerpo.idIncidente,\n    descripcion,\n    umbral,\n    limite,\n    limiteMinimo,\n    coleccion,\n  },\n}];"
+      },
+      "name": "Validar solicitud",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condicionSolicitudValida",
+              "leftValue": "={{ $json.valida }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Solicitud valida",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.N8N_URL_WEBHOOK_BUSQUEDA_SEMANTICA }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-token-secreto",
+              "value": "={{ $env.N8N_TOKEN_SECRETO }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { descripcion: $json.descripcion, umbralSimilitud: $json.umbral, limiteResultados: $json.limite, coleccion: $json.coleccion } }}",
+        "options": {
+          "timeout": "={{ Number($env.N8N_TIMEOUT_MILISEGUNDOS || 30000) }}",
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Buscar fuentes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const parametros = $('Validar solicitud').first().json;\nconst respuestaBusqueda = $input.first().json;\nconst cuerpoBusqueda = respuestaBusqueda.body ?? {};\nconst LONGITUD_MAXIMA_CAMPO_CONTEXTO = 1500;\nconst MENSAJES_CONTROLADOS_DE_BUSQUEDA = [\n  /^La coleccion no existe/,\n  /^La base vectorial no esta disponible/,\n  /^El servicio de embeddings no esta disponible/,\n];\n\nconst INSTRUCCION_SISTEMA = [\n  'Eres un tecnico de soporte informatico.',\n  'Responde unicamente con la informacion de los articulos entregados.',\n  'No inventes datos, comandos, enlaces ni pasos que no esten en ellos.',\n  'Responde en espanol.',\n  'Devuelve solo un objeto JSON con exactamente estas claves:',\n  'solucionSugerida (texto breve de maximo tres frases) y pasos (lista ordenada de textos cortos, sin numerar, maximo 8).',\n  'No agregues texto fuera del JSON.',\n].join(' ');\n\nfunction responder(codigoHttp, respuesta) {\n  return [{ json: { generar: false, codigoHttp, respuesta } }];\n}\n\nfunction recortar(texto) {\n  return String(texto ?? '').trim().slice(0, LONGITUD_MAXIMA_CAMPO_CONTEXTO);\n}\n\nif (respuestaBusqueda.statusCode !== 200 || !Array.isArray(cuerpoBusqueda.resultados)) {\n  const mensajeOrigen = typeof cuerpoBusqueda.mensaje === 'string' ? cuerpoBusqueda.mensaje : '';\n  const mensaje = MENSAJES_CONTROLADOS_DE_BUSQUEDA.some((patron) => patron.test(mensajeOrigen))\n    ? mensajeOrigen\n    : 'La busqueda de articulos no esta disponible';\n  return responder(502, { estado: 'Error', mensaje });\n}\n\nconst fuentesRecuperadas = cuerpoBusqueda.resultados\n  .filter((resultado) => resultado\n    && Number.isInteger(resultado.idArticulo)\n    && typeof resultado.titulo === 'string'\n    && typeof resultado.similitud === 'number')\n  .sort((a, b) => b.similitud - a.similitud)\n  .slice(0, parametros.limite);\n\nif (fuentesRecuperadas.length < parametros.limiteMinimo) {\n  return responder(200, { estado: 'Sin resultados', mensaje: 'No hay informacion suficiente' });\n}\n\nconst contexto = fuentesRecuperadas\n  .map((fuente, indice) => [\n    `Articulo ${indice + 1}: ${recortar(fuente.titulo)}`,\n    `Problema: ${recortar(fuente.problema)}`,\n    `Solucion: ${recortar(fuente.solucion)}`,\n  ].join('\\n'))\n  .join('\\n\\n');\n\nreturn [{\n  json: {\n    generar: true,\n    mensajes: [\n      { role: 'system', content: INSTRUCCION_SISTEMA },\n      { role: 'user', content: `Incidente:\\n${parametros.descripcion}\\n\\nArticulos de conocimiento:\\n${contexto}` },\n    ],\n    fuentes: fuentesRecuperadas.map((fuente) => ({\n      idArticulo: fuente.idArticulo,\n      titulo: fuente.titulo,\n      similitud: fuente.similitud,\n    })),\n  },\n}];"
+      },
+      "name": "Evaluar fuentes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condicionGenerar",
+              "leftValue": "={{ $json.generar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Hay fuentes suficientes",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.PROVEEDOR_MODELO_URL_BASE + '/v1/chat/completions' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + ($env.PROVEEDOR_MODELO_API_KEY || 'sin-clave') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { model: $env.PROVEEDOR_MODELO_NOMBRE_GENERACION, messages: $json.mensajes, temperature: 0.2 } }}",
+        "options": {
+          "timeout": "={{ Number($env.N8N_TIMEOUT_MILISEGUNDOS || 30000) }}"
+        }
+      },
+      "name": "Generar solucion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fuentes = $('Evaluar fuentes').first().json.fuentes;\nconst respuestaModelo = $input.first().json;\nconst MAXIMO_PASOS = 8;\nconst LONGITUD_MAXIMA_SOLUCION = 1500;\nconst LONGITUD_MAXIMA_PASO = 500;\n\nfunction rechazarSalida() {\n  return [{\n    json: {\n      codigoHttp: 502,\n      respuesta: { estado: 'Error', mensaje: 'El modelo de generacion devolvio una respuesta no valida' },\n    },\n  }];\n}\n\nconst contenido = respuestaModelo.choices?.[0]?.message?.content;\nif (typeof contenido !== 'string' || !contenido.trim()) {\n  return rechazarSalida();\n}\n\nlet texto = contenido.trim();\nconst bloqueDeCodigo = texto.match(/```(?:json)?\\s*([\\s\\S]*?)```/i);\nif (bloqueDeCodigo) {\n  texto = bloqueDeCodigo[1].trim();\n}\nconst inicio = texto.indexOf('{');\nconst fin = texto.lastIndexOf('}');\nif (inicio === -1 || fin <= inicio) {\n  return rechazarSalida();\n}\n\nlet datos;\ntry {\n  datos = JSON.parse(texto.slice(inicio, fin + 1));\n} catch {\n  return rechazarSalida();\n}\n\nconst solucionSugerida = typeof datos?.solucionSugerida === 'string' ? datos.solucionSugerida.trim() : '';\nif (!solucionSugerida || !Array.isArray(datos.pasos) || datos.pasos.some((paso) => typeof paso !== 'string')) {\n  return rechazarSalida();\n}\n\nconst pasos = datos.pasos\n  .map((paso) => paso.trim().replace(/^\\d+\\s*[.)\\-:]\\s*/, '').slice(0, LONGITUD_MAXIMA_PASO))\n  .filter((paso) => paso.length > 0)\n  .slice(0, MAXIMO_PASOS);\nif (pasos.length === 0) {\n  return rechazarSalida();\n}\n\nreturn [{\n  json: {\n    codigoHttp: 200,\n    respuesta: {\n      estado: 'Respondida',\n      solucionSugerida: solucionSugerida.slice(0, LONGITUD_MAXIMA_SOLUCION),\n      pasos,\n      fuentes,\n    },\n  },\n}];"
+      },
+      "name": "Armar respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    codigoHttp: 502,\n    respuesta: { estado: 'Error', mensaje: 'La busqueda de articulos no esta disponible' },\n  },\n}];"
+      },
+      "name": "Error de busqueda",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    codigoHttp: 502,\n    respuesta: { estado: 'Error', mensaje: 'El modelo de generacion no esta disponible' },\n  },\n}];"
+      },
+      "name": "Error del modelo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.respuesta }}",
+        "options": {
+          "responseCode": "={{ $json.codigoHttp }}"
+        }
+      },
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook asistente": {
+      "main": [
+        [
+          {
+            "node": "Validar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar solicitud": {
+      "main": [
+        [
+          {
+            "node": "Solicitud valida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solicitud valida": {
+      "main": [
+        [
+          {
+            "node": "Buscar fuentes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar fuentes": {
+      "main": [
+        [
+          {
+            "node": "Evaluar fuentes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error de busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluar fuentes": {
+      "main": [
+        [
+          {
+            "node": "Hay fuentes suficientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hay fuentes suficientes": {
+      "main": [
+        [
+          {
+            "node": "Generar solucion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar solucion": {
+      "main": [
+        [
+          {
+            "node": "Armar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error del modelo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error de busqueda": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error del modelo": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
   "active": false,
-  "settings": {},
-  "meta": {
-    "responsable": "Dev3",
-    "historiaClickUp": "2.8.1 a 2.8.4",
-    "rf": "RF04, RF05",
-    "pendiente": "Construir en n8n: Webhook -> embedding de la descripcion -> busqueda en Qdrant -> filtro por umbral -> contexto -> generacion fundamentada -> respuesta con fuentes y similitudes. Ramas: sin fuentes y error. Exportar aqui el JSON."
-  }
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
 }
